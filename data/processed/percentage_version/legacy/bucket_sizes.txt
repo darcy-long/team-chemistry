@@ -1,0 +1,72 @@
+395,165 chances in 2,470 buckets (BUCKET_COLS = ['opportunity_type', 'outs_pre', 'hittype', 'zone', 'throw_dist_bin'])
+
+buckets under   1 plays:     0  (  0.0% of plays)
+buckets under  10 plays:   714  (  0.7% of plays)
+buckets under  30 plays: 1,137  (  2.6% of plays)
+buckets under 100 plays: 1,634  (  9.8% of plays)
+buckets under 500 plays: 2,273  ( 49.7% of plays)
+
+Plays per column value (to check the edges):
+
+opportunity_type
+opportunity_type
+1st_on_double     23538
+1st_on_single     72974
+2nd_on_single     47979
+3rd_on_fly        15267
+batter_for_2     188128
+batter_for_3      47279
+
+outs_pre
+outs_pre
+0    144886
+1    136504
+2    113775
+
+hittype
+hittype
+Bunt         3455
+F           57134
+G          133330
+L          197275
+P             742
+Unknown      3229
+
+zone
+zone
+CF close    45342
+CF far      25373
+IF          41395
+LC close    22291
+LC far      44184
+LF close    28817
+LF far      47911
+RC close    19923
+RC far      41675
+RF close    33685
+RF far      44569
+
+throw_dist_bin
+throw_dist_bin
+T1    79036
+T2    79031
+T3    79031
+T4    79032
+T5    79035
+
+launch_speed_bin
+launch_speed_bin
+70 to 85      69381
+85 to 95      89737
+95 to 105    149927
+<70           27269
+>105          54944
+NA             3907
+
+launch_angle_bin
+launch_angle_bin
+10 to 25    177380
+25 to 40     33446
+<10         170822
+>40           9713
+NA            3804

@@ -1,0 +1,173 @@
+
+TUNING on 2015-2024 without 2025 (each season predicted from the others; change is against the current standard, minus = lower error)
+
+1st_on_single   current: outs_group + hittype + zone + throw_dist (5 equal groups) + sc_launch_speed (cut at 95) + hang_time_air (2 equal groups)   [min 1, shrink 5, falls back to throw_dist + zone, soft throw edges -5, +5 ft]   log loss 0.5493
+
+  throw
+                                     log loss   change      95% range      seasons   Brier  gap buckets median
+  3 groups                             0.5524  +0.0031  [+0.0023,+0.0040]    0/9   0.1863  0.5     612     19
+  4 groups                             0.5500  +0.0007  [+0.0001,+0.0014]    2/9   0.1854  0.7     725     19
+  5 groups (current)                   0.5493  +0.0000  [+0.0000,+0.0000]    0/9   0.1851  0.5     825     18
+  7 groups                             0.5489  -0.0004  [-0.0010,+0.0003]    6/9   0.1850  0.6   1,055     18
+  10 groups                            0.5495  +0.0003  [-0.0004,+0.0009]    4/9   0.1853  0.6   1,378     14
+
+  exit velocity
+                                     log loss   change      95% range      seasons   Brier  gap buckets median
+  left out                             0.5492  -0.0001  [-0.0007,+0.0005]    6/9   0.1851  0.5     488     24
+  95 (current)                         0.5493  +0.0000  [+0.0000,+0.0000]    0/9   0.1851  0.5     825     18
+  90                                   0.5493  -0.0000  [-0.0006,+0.0005]    5/9   0.1851  0.4     828     17
+  100                                  0.5499  +0.0007  [+0.0001,+0.0012]    1/9   0.1854  0.5     815     18
+  85, 95                               0.5499  +0.0006  [+0.0001,+0.0011]    1/9   0.1853  0.7   1,099     16
+  85, 95, 105                          0.5504  +0.0011  [+0.0005,+0.0017]    1/9   0.1855  0.8   1,339     14
+  90, 100                              0.5506  +0.0013  [+0.0007,+0.0019]    1/9   0.1856  0.6   1,088     17
+
+  hang time
+                                     log loss   change      95% range      seasons   Brier  gap buckets median
+  left out                             0.5492  -0.0001  [-0.0005,+0.0004]    6/9   0.1851  0.5     667     15
+  2 groups                             0.5494  +0.0001  [-0.0005,+0.0007]    5/9   0.1851  0.7     946      9
+  3 groups                             0.5483  -0.0010  [-0.0016,-0.0003]    7/9   0.1847  0.4   1,081     15
+  air balls only, 2 groups (current)   0.5493  +0.0000  [+0.0000,+0.0000]    0/9   0.1851  0.5     825     18
+  air balls only, 3 groups             0.5493  +0.0001  [-0.0005,+0.0006]    5/9   0.1851  0.6     984     18
+
+2nd_on_single   current: outs_group + hittype + zone + throw_dist (3 equal groups) + sc_launch_speed (cut at 95) + hang_time_air (2 equal groups)   [min 1, shrink 5, falls back to throw_dist + zone, soft throw edges -5, +5 ft]   log loss 0.4595
+
+  throw
+                                     log loss   change      95% range      seasons   Brier  gap buckets median
+  3 groups (current)                   0.4595  +0.0000  [+0.0000,+0.0000]    0/9   0.1509  1.0     550     33
+  4 groups                             0.4603  +0.0007  [+0.0000,+0.0015]    3/9   0.1512  0.9     716     22
+  5 groups                             0.4601  +0.0005  [-0.0003,+0.0014]    3/9   0.1511  1.1     861     17
+  7 groups                             0.4617  +0.0022  [+0.0014,+0.0031]    1/9   0.1516  1.2   1,018     17
+  10 groups                            0.4631  +0.0036  [+0.0023,+0.0049]    0/9   0.1520  1.5   1,387     14
+
+  exit velocity
+                                     log loss   change      95% range      seasons   Brier  gap buckets median
+  left out                             0.4589  -0.0006  [-0.0014,+0.0002]    4/9   0.1507  1.0     310     60
+  95 (current)                         0.4595  +0.0000  [+0.0000,+0.0000]    0/9   0.1509  1.0     550     33
+  90                                   0.4600  +0.0004  [-0.0003,+0.0011]    2/9   0.1511  1.0     560     28
+  100                                  0.4598  +0.0003  [-0.0004,+0.0010]    3/9   0.1510  1.0     543     31
+  85, 95                               0.4611  +0.0016  [+0.0010,+0.0023]    1/9   0.1515  1.0     753     22
+  85, 95, 105                          0.4621  +0.0026  [+0.0018,+0.0034]    0/9   0.1519  1.3     920     19
+  90, 100                              0.4612  +0.0016  [+0.0009,+0.0024]    1/9   0.1515  1.1     745     25
+
+  hang time
+                                     log loss   change      95% range      seasons   Brier  gap buckets median
+  left out                             0.4596  +0.0001  [-0.0005,+0.0007]    4/9   0.1511  0.9     444     28
+  2 groups                             0.4602  +0.0007  [-0.0002,+0.0015]    2/9   0.1513  1.2     654     13
+  3 groups                             0.4584  -0.0011  [-0.0021,-0.0001]    6/9   0.1504  1.2     752     21
+  air balls only, 2 groups (current)   0.4595  +0.0000  [+0.0000,+0.0000]    0/9   0.1509  1.0     550     33
+  air balls only, 3 groups             0.4602  +0.0007  [-0.0000,+0.0014]    2/9   0.1511  0.9     660     31
+
+1st_on_double   current: outs_group + hittype + zone + throw_dist (3 equal groups) + sc_launch_speed (cut at 95) + hang_time_air (2 equal groups)   [min 1, shrink 5, falls back to throw_dist + zone, soft throw edges -5, +5 ft]   log loss 0.6103
+
+  throw
+                                     log loss   change      95% range      seasons   Brier  gap buckets median
+  3 groups (current)                   0.6103  +0.0000  [+0.0000,+0.0000]    0/9   0.2113  1.3     504      7
+  4 groups                             0.6098  -0.0005  [-0.0020,+0.0010]    4/9   0.2111  1.3     619      7
+  5 groups                             0.6096  -0.0007  [-0.0022,+0.0008]    5/9   0.2110  1.0     719      5
+  7 groups                             0.6106  +0.0002  [-0.0014,+0.0019]    5/9   0.2114  1.4     891      5
+  10 groups                            0.6127  +0.0024  [+0.0005,+0.0043]    1/9   0.2123  1.2   1,129      5
+
+  exit velocity
+                                     log loss   change      95% range      seasons   Brier  gap buckets median
+  left out                             0.6105  +0.0002  [-0.0010,+0.0015]    5/9   0.2114  0.7     310     10
+  95 (current)                         0.6103  +0.0000  [+0.0000,+0.0000]    0/9   0.2113  1.3     504      7
+  90                                   0.6093  -0.0010  [-0.0023,+0.0003]    6/9   0.2110  1.1     474      6
+  100                                  0.6092  -0.0011  [-0.0026,+0.0004]    6/9   0.2108  1.1     511      9
+  85, 95                               0.6097  -0.0006  [-0.0016,+0.0004]    5/9   0.2111  1.5     624      5
+  85, 95, 105                          0.6101  -0.0002  [-0.0017,+0.0013]    5/9   0.2113  1.2     796      5
+  90, 100                              0.6088  -0.0015  [-0.0032,+0.0001]    6/9   0.2107  1.0     661      6
+
+  hang time
+                                     log loss   change      95% range      seasons   Brier  gap buckets median
+  left out                             0.6104  +0.0001  [-0.0010,+0.0013]    5/9   0.2114  1.2     370      8
+  2 groups                             0.6101  -0.0002  [-0.0012,+0.0007]    5/9   0.2112  1.0     495      7
+  3 groups                             0.6102  -0.0001  [-0.0016,+0.0013]    4/9   0.2111  1.0     628      6
+  air balls only, 2 groups (current)   0.6103  +0.0000  [+0.0000,+0.0000]    0/9   0.2113  1.3     504      7
+  air balls only, 3 groups             0.6108  +0.0005  [-0.0009,+0.0019]    5/9   0.2114  1.1     636      6
+
+3rd_on_fly   current: outs_pre + hittype + zone + throw_dist (7 equal groups) + hang_time (2 equal groups)   [min 1, shrink 5, falls back to throw_dist + zone, soft throw edges -5, +5 ft]   log loss 0.2471
+
+  throw
+                                     log loss   change      95% range      seasons   Brier  gap buckets median
+  3 groups                             0.2749  +0.0278  [+0.0236,+0.0320]    0/9   0.0869  1.0     227     32
+  4 groups                             0.2587  +0.0115  [+0.0083,+0.0148]    1/9   0.0804  0.8     284     27
+  5 groups                             0.2525  +0.0053  [+0.0027,+0.0079]    0/9   0.0779  0.5     330     23
+  7 groups (current)                   0.2471  +0.0000  [+0.0000,+0.0000]    0/9   0.0759  0.8     436     17
+  10 groups                            0.2465  -0.0006  [-0.0027,+0.0014]    5/9   0.0755  0.7     576     14
+  custom cuts 250, 265, 280, 295, 320   0.2485  +0.0014  [-0.0004,+0.0032]    2/9   0.0763  0.7     403     16
+
+  exit velocity
+                                     log loss   change      95% range      seasons   Brier  gap buckets median
+  left out (current)                   0.2471  +0.0000  [+0.0000,+0.0000]    0/9   0.0759  0.8     436     17
+  95                                   0.2481  +0.0009  [-0.0003,+0.0021]    3/9   0.0759  1.0     722      8
+  90                                   0.2468  -0.0003  [-0.0020,+0.0014]    5/9   0.0754  0.9     722      9
+  100                                  0.2476  +0.0004  [-0.0003,+0.0011]    2/9   0.0758  0.9     643      8
+  85, 95                               0.2474  +0.0002  [-0.0017,+0.0022]    4/9   0.0756  1.1     964      7
+  85, 95, 105                          0.2474  +0.0002  [-0.0018,+0.0022]    5/9   0.0757  1.1   1,057      6
+  90, 100                              0.2477  +0.0006  [-0.0012,+0.0024]    4/9   0.0756  1.1     921      7
+
+  hang time
+                                     log loss   change      95% range      seasons   Brier  gap buckets median
+  left out                             0.2486  +0.0014  [-0.0001,+0.0030]    4/9   0.0765  0.6     249     30
+  2 groups (current)                   0.2471  +0.0000  [+0.0000,+0.0000]    0/9   0.0759  0.8     436     17
+  3 groups                             0.2484  +0.0013  [-0.0002,+0.0027]    5/9   0.0763  0.9     564     14
+  air balls only, 2 groups             0.2471  +0.0000  [+0.0000,+0.0000]    0/9   0.0759  0.8     436     17
+  air balls only, 3 groups             0.2484  +0.0013  [-0.0001,+0.0028]    5/9   0.0763  0.9     564     14
+
+batter_for_2   current: outs_group + hittype + zone + throw_dist (7 equal groups) + sc_launch_speed (cut at 95) + hang_time_air (3 equal groups)   [min 1, shrink 5, falls back to throw_dist + zone, soft throw edges -5, +5 ft]   log loss 0.2394
+
+  throw
+                                     log loss   change      95% range      seasons   Brier  gap buckets median
+  3 groups                             0.2509  +0.0115  [+0.0107,+0.0123]    0/9   0.0731  0.3     932     26
+  4 groups                             0.2474  +0.0079  [+0.0072,+0.0087]    0/9   0.0719  0.3   1,101     29
+  5 groups                             0.2437  +0.0042  [+0.0036,+0.0049]    0/9   0.0707  0.3   1,304     26
+  7 groups (current)                   0.2394  +0.0000  [+0.0000,+0.0000]    0/9   0.0695  0.2   1,687     20
+  10 groups                            0.2397  +0.0003  [-0.0003,+0.0008]    4/9   0.0696  0.2   2,162     21
+  custom cuts 110, 145, 170, 205, 250   0.2416  +0.0021  [+0.0015,+0.0027]    2/9   0.0699  0.3   1,424     24
+
+  exit velocity
+                                     log loss   change      95% range      seasons   Brier  gap buckets median
+  left out                             0.2431  +0.0036  [+0.0031,+0.0041]    1/9   0.0706  0.3   1,001     30
+  95 (current)                         0.2394  +0.0000  [+0.0000,+0.0000]    0/9   0.0695  0.2   1,687     20
+  90                                   0.2394  -0.0000  [-0.0005,+0.0004]    4/9   0.0695  0.2   1,686     18
+  100                                  0.2411  +0.0016  [+0.0012,+0.0021]    0/9   0.0700  0.3   1,654     21
+  85, 95                               0.2387  -0.0007  [-0.0010,-0.0004]    9/9   0.0692  0.3   2,224     17
+  85, 95, 105                          0.2389  -0.0005  [-0.0009,-0.0001]    7/9   0.0692  0.3   2,716     16
+  90, 100                              0.2395  +0.0000  [-0.0005,+0.0005]    5/9   0.0694  0.3   2,219     18
+
+  hang time
+                                     log loss   change      95% range      seasons   Brier  gap buckets median
+  left out                             0.2438  +0.0044  [+0.0038,+0.0049]    0/9   0.0708  0.2   1,112     17
+  2 groups                             0.2431  +0.0037  [+0.0032,+0.0042]    1/9   0.0707  0.2   1,486     17
+  3 groups                             0.2408  +0.0014  [+0.0009,+0.0018]    3/9   0.0700  0.3   1,854     14
+  air balls only, 2 groups             0.2405  +0.0010  [+0.0006,+0.0015]    3/9   0.0699  0.2   1,387     21
+  air balls only, 3 groups (current)   0.2394  +0.0000  [+0.0000,+0.0000]    0/9   0.0695  0.2   1,687     20
+
+batter_for_3   current: outs_group + hittype + zone + throw_dist (5 equal groups) + sc_launch_speed (cut at 95) + hang_time (2 equal groups)   [min 1, shrink 5, falls back to throw_dist + zone, soft throw edges -5, +5 ft]   log loss 0.2759
+
+  throw
+                                     log loss   change      95% range      seasons   Brier  gap buckets median
+  3 groups                             0.2773  +0.0014  [+0.0005,+0.0023]    0/9   0.0792  0.4     553      9
+  4 groups                             0.2766  +0.0007  [-0.0000,+0.0014]    1/9   0.0790  0.7     638     10
+  5 groups (current)                   0.2759  +0.0000  [+0.0000,+0.0000]    0/9   0.0790  0.5     747      8
+  7 groups                             0.2760  +0.0001  [-0.0006,+0.0008]    5/9   0.0790  0.5     927      7
+  10 groups                            0.2761  +0.0002  [-0.0005,+0.0009]    3/9   0.0790  0.5   1,201      6
+  custom cuts 210, 260, 300, 340, 380   0.2754  -0.0005  [-0.0009,-0.0001]    7/9   0.0788  0.4     782      8
+
+  exit velocity
+                                     log loss   change      95% range      seasons   Brier  gap buckets median
+  left out                             0.2772  +0.0014  [+0.0006,+0.0021]    0/9   0.0793  0.6     479     11
+  95 (current)                         0.2759  +0.0000  [+0.0000,+0.0000]    0/9   0.0790  0.5     747      8
+  90                                   0.2777  +0.0018  [+0.0011,+0.0026]    0/9   0.0793  0.5     716      7
+  100                                  0.2754  -0.0005  [-0.0014,+0.0004]    7/9   0.0788  0.6     748      9
+  85, 95                               0.2764  +0.0005  [+0.0001,+0.0009]    1/9   0.0791  0.5     937      6
+  85, 95, 105                          0.2751  -0.0008  [-0.0016,+0.0000]    6/9   0.0787  0.5   1,176      6
+  90, 100                              0.2763  +0.0004  [-0.0006,+0.0014]    4/9   0.0789  0.7     973      7
+
+  hang time
+                                     log loss   change      95% range      seasons   Brier  gap buckets median
+  left out                             0.2765  +0.0007  [+0.0000,+0.0013]    2/9   0.0791  0.5     553     10
+  2 groups (current)                   0.2759  +0.0000  [+0.0000,+0.0000]    0/9   0.0790  0.5     747      8
+  3 groups                             0.2762  +0.0003  [-0.0005,+0.0012]    3/9   0.0790  0.6     932      7
+  air balls only, 2 groups             0.2760  +0.0001  [-0.0005,+0.0006]    2/9   0.0790  0.6     767      8
+  air balls only, 3 groups             0.2757  -0.0002  [-0.0010,+0.0007]    4/9   0.0787  0.6     936      7

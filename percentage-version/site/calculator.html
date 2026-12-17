@@ -1,0 +1,277 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Extra Base Odds</title>
+<style>
+  :root {
+    --cream:#fbf5e4; --paper:#fffaf0; --ink:#26211a; --muted:#7a6f5c; --line:#e3d8bd;
+    --grass:#3f7d3a; --grass2:#478a41; --dirt:#c9945f; --navy:#16301f; --red:#b3272d; --gold:#f2c230; --green:#2f8f4e;
+  }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--cream); color:var(--ink);
+         font:15px/1.4 "Avenir Next", "Trebuchet MS", system-ui, sans-serif;
+         background-image:radial-gradient(rgba(0,0,0,.035) 1px, transparent 1px); background-size:14px 14px; }
+  .wrap { max-width:1100px; margin:0 auto; padding:18px 16px 40px; }
+  header { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px; margin-bottom:14px; }
+  h1 { margin:0; font:800 28px/1.1 Georgia, "Rockwell", serif; letter-spacing:.01em; }
+  h1 small { display:block; font:600 13px "Avenir Next", system-ui, sans-serif; color:var(--muted); letter-spacing:.08em; text-transform:uppercase; margin-top:4px; }
+  a { color:var(--red); font-weight:600; }
+  .main { display:grid; grid-template-columns:minmax(0,1.35fr) minmax(0,1fr); gap:16px; align-items:start; }
+  @media (max-width:800px) { .main { grid-template-columns:1fr; } }
+  .field-card { background:var(--navy); border-radius:16px; padding:10px; box-shadow:0 6px 0 rgba(0,0,0,.18); }
+  .hint { color:#cfe3cf; font-size:13px; text-align:center; padding:6px 0 2px; }
+  svg { width:100%; height:auto; display:block; touch-action:none; cursor:crosshair; border-radius:10px; }
+  .panel { background:var(--paper); border:2px solid var(--ink); border-radius:16px; padding:14px; box-shadow:5px 5px 0 var(--ink); }
+  .step { margin-bottom:14px; }
+  .step > b { display:flex; align-items:center; gap:8px; font:700 13px "Avenir Next", system-ui, sans-serif; text-transform:uppercase; letter-spacing:.07em; margin-bottom:6px; }
+  .step > b i { font-style:normal; background:var(--ink); color:var(--cream); width:20px; height:20px; border-radius:50%; display:grid; place-items:center; font-size:12px; }
+  .pills { display:flex; flex-wrap:wrap; gap:6px; }
+  button.pill { font:inherit; font-weight:600; color:var(--ink); background:var(--cream); border:2px solid var(--ink); border-radius:999px; padding:5px 11px; cursor:pointer; }
+  button.pill[aria-pressed="true"] { background:var(--red); color:#fff; border-color:var(--ink); box-shadow:2px 2px 0 var(--ink); }
+  button.pill:disabled { opacity:.35; cursor:not-allowed; }
+  button.pill:focus-visible, input:focus-visible { outline:3px solid var(--gold); outline-offset:2px; }
+  .outs { display:flex; gap:10px; }
+  .outs button { width:44px; height:44px; border-radius:50%; border:2px solid var(--ink); background:var(--cream); font:800 16px Georgia, serif; cursor:pointer; color:var(--ink); }
+  .outs button[aria-pressed="true"] { background:var(--gold); box-shadow:2px 2px 0 var(--ink); }
+  .outs button:disabled { opacity:.35; cursor:not-allowed; }
+  .slider { display:grid; grid-template-columns:1fr auto; align-items:center; gap:4px 10px; margin-bottom:8px; }
+  .slider label { font-weight:600; }
+  .slider output { font:800 16px Georgia, serif; text-align:right; min-width:68px; }
+  .slider input { grid-column:1 / -1; width:100%; accent-color:var(--red); }
+  /* scoreboard */
+  .board { margin-top:16px; background:var(--navy); color:#f4f1e4; border-radius:14px; padding:14px; border:2px solid var(--ink); position:relative; }
+  .board .lab { font-size:12px; letter-spacing:.1em; text-transform:uppercase; color:#b8d4b8; }
+  .big { font:800 64px/1 Georgia, serif; color:var(--gold); text-shadow:0 3px 0 rgba(0,0,0,.35); margin:2px 0 4px; font-variant-numeric:tabular-nums; }
+  .verdict { font:600 16px Georgia, serif; margin-bottom:10px; }
+  .bar { display:flex; height:16px; border-radius:8px; overflow:hidden; border:2px solid #0d1f14; background:#555; }
+  .bar span { display:block; transition:width .25s; }
+  .keys { display:flex; flex-wrap:wrap; gap:4px 14px; margin-top:8px; font-size:13px; }
+  .keys i { display:inline-block; width:10px; height:10px; border-radius:50%; margin-right:5px; vertical-align:0; }
+  .src { margin-top:10px; font-size:12.5px; color:#b8d4b8; border-top:1px dashed rgba(255,255,255,.25); padding-top:8px; }
+  .warn { color:#ffd9a0; }
+  @keyframes pulse { 0%,100% { r:10; opacity:1; } 50% { r:15; opacity:.45; } }
+  .pulse { animation:pulse 1.6s ease-in-out infinite; }
+  @media (prefers-reduced-motion: reduce) { .pulse { animation:none; } .bar span { transition:none; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>Extra Base Odds<small>Pick the play, put the ball down, see the expected rates. Based on MLB 2015&ndash;2025 (no 2020), blowouts left out.</small></h1>
+    <span><a href="simulator.html">Simulator &rarr;</a> &nbsp;·&nbsp; <a href="field.html">Zones map &rarr;</a></span>
+  </header>
+
+  <div class="main">
+    <div class="field-card">
+      <svg id="field" viewBox="-310 -430 620 470" role="img" aria-label="Baseball field. Click or drag to place the ball."></svg>
+      <div class="hint">Click or drag on the field to put the ball down</div>
+    </div>
+
+    <div>
+      <div class="panel">
+        <div class="step"><b><i>1</i> The play</b><div class="pills" id="kinds"></div></div>
+        <div class="step"><b><i>2</i> Outs</b><div class="outs" id="outs"></div></div>
+        <div class="step"><b><i>3</i> The hit</b>
+          <div class="pills" id="hits"></div>
+          <div class="slider" style="margin-top:10px"><label for="ev">Exit velocity</label><output id="ev-v"></output><input type="range" id="ev" min="40" max="115" step="1"></div>
+          <div class="slider"><label for="la">Launch angle</label><output id="la-v"></output><input type="range" id="la" min="-20" max="70" step="1"></div>
+          <div id="hang" style="font-size:13px;color:#6b6350;margin-top:2px"></div>
+        </div>
+      </div>
+
+      <div class="board" aria-live="polite">
+        <div class="lab" id="q"></div>
+        <div class="lab" id="where" style="margin-top:2px;color:#e8d98a"></div>
+        <div class="big" id="pct"></div>
+        <div class="verdict" id="verdict"></div>
+        <div class="bar"><span id="b-safe" style="background:#3fae63"></span><span id="b-out" style="background:#d6453d"></span><span id="b-held" style="background:#7d8a80"></span></div>
+        <div class="keys">
+          <span><i style="background:#3fae63"></i>Expected safe <b id="k-safe"></b></span>
+          <span><i style="background:#d6453d"></i>Expected thrown out <b id="k-out"></b></span>
+          <span><i style="background:#7d8a80"></i>Expected held <b id="k-held"></b></span>
+        </div>
+        <div class="src" id="src"></div>
+        <div class="src" style="border:0;margin-top:2px;padding-top:0">"Goes for it" counts a runner thrown out trying, so it is safe plus thrown out.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="zones.js"></script>
+<script src="data.js"></script>
+<script src="model.js"></script>
+<script>
+const D = PAGE_DATA;
+const Z = makeZones(D.params);
+const M = makeModel(D.model, Z);
+const KINDS = {
+  "1st_on_single": {pill:"1st to 3rd (Single)", q:"Expected chance the runner on 1st goes for 3rd", runner:[1]},
+  "1st_on_double": {pill:"1st to Home (Double)", q:"Expected chance the runner on 1st goes for home", runner:[1]},
+  "2nd_on_single": {pill:"2nd to Home (Single)", q:"Expected chance the runner on 2nd goes for home", runner:[2]},
+  "3rd_on_fly":    {pill:"Tag-Up from 3rd", q:"Expected chance the runner on 3rd tags up and goes home", runner:[3]},
+  "batter_for_2":  {pill:"Stretching a Single", q:"Expected chance the batter tries to stretch it to a double", runner:[0]},
+  "batter_for_3":  {pill:"Stretching a Double", q:"Expected chance the batter tries to stretch it to a triple", runner:[0]},
+};
+const HITS = [["G","Ground ball"],["L","Line drive"],["F","Fly ball"],["P","Popup"]];
+const HITNAME = {G:"ground ball", L:"line drive", F:"fly ball", P:"popup"};
+const state = {kind:"1st_on_single", outs:1, hit:"L", x:55, y:235, ev:95, la:15};
+const TYPICAL_ANGLE = {G:0, L:15, F:30, P:55};   // a typical launch angle for each hit type, to start the slider from
+const NS = "http://www.w3.org/2000/svg", FENCE = 400, S = Math.SQRT1_2, B = 90 * S;
+
+function el(tag, attrs, parent) { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); if (parent) parent.appendChild(e); return e; }
+const fair = (x, y) => y > 0 && Math.abs(x) <= y && Math.hypot(x, y) <= FENCE;
+const throwDist = () => Z.throwDist(state.kind, state.x, state.y);
+const lookup = () => M.estimate(state.kind, {outs:state.outs, hit:state.hit, x:state.x, y:state.y, ev:state.ev, la:state.la});
+
+// ---------- controls ----------
+function pills(id, items, current, onpick) {
+  const root = document.getElementById(id); root.innerHTML = "";
+  items.forEach(([val, label, disabled]) => {
+    const b = document.createElement("button");
+    b.className = id === "outs-x" ? "" : "pill"; b.textContent = label; b.disabled = !!disabled;
+    b.setAttribute("aria-pressed", String(current === val));
+    b.onclick = () => onpick(val); root.appendChild(b);
+  });
+}
+function outsButtons() {
+  const root = document.getElementById("outs"); root.innerHTML = "";
+  [0,1,2].forEach(o => {
+    const b = document.createElement("button");
+    b.textContent = o; b.setAttribute("aria-label", o + " out" + (o === 1 ? "" : "s"));
+    b.disabled = state.kind === "3rd_on_fly" && o === 2;       // a sac fly needs fewer than 2 outs
+    b.setAttribute("aria-pressed", String(state.outs === o));
+    b.onclick = () => { state.outs = o; render(); }; root.appendChild(b);
+  });
+}
+
+function controls() {
+  pills("kinds", Object.entries(KINDS).map(([k, v]) => [k, v.pill]), state.kind, k => { state.kind = k; render(); });
+  outsButtons();
+  pills("hits", HITS, state.hit, h => { state.hit = h; state.la = TYPICAL_ANGLE[h]; render(); });
+  for (const [id, key] of [["ev", "ev"], ["la", "la"]]) {
+    const input = document.getElementById(id);
+    input.value = state[key];
+    document.getElementById(id + "-v").textContent = state[key] + (id === "ev" ? " mph" : "°");
+    input.oninput = () => { state[key] = +input.value; render(); };
+  }
+  const air = "LFP".includes(state.hit);
+  document.getElementById("hang").textContent = air ? `Hang time about ${M.hangTime(state.ev, state.la).toFixed(1)} s (worked out from these two, no air drag)` : "Hang time is only used for balls in the air";
+}
+// ---------- field ----------
+// Zone borders, and the zone the ball is in lightly lit up. One image per zone, made the first time it is needed.
+const W = 620, H = 470, ZN = D.params.zoneOrder, zgrid = new Int8Array(W * H).fill(-1), overlays = {};
+for (let py = 0; py < H; py++) for (let px = 0; px < W; px++) {
+  const x = px - 310 + 0.5, y = 430 - py - 0.5;
+  if (y > 0 && Math.abs(x) <= y && Math.hypot(x, y) <= FENCE) zgrid[py * W + px] = ZN.indexOf(Z.zoneOf(x, y));
+}
+function zoneOverlay(name) {
+  if (overlays[name]) return overlays[name];
+  const zi = ZN.indexOf(name), c = document.createElement("canvas"); c.width = W; c.height = H;
+  const ctx = c.getContext("2d"), img = ctx.createImageData(W, H);
+  for (let i = 0; i < W * H; i++) {
+    const z = zgrid[i]; if (z < 0) continue;
+    const edge = (i % W < W - 1 && zgrid[i + 1] !== z) || (i + W < W * H && zgrid[i + W] !== z);
+    const o = i * 4;
+    if (edge) { img.data[o] = img.data[o+1] = img.data[o+2] = 255; img.data[o+3] = 150; }
+    else if (z === zi) { img.data[o] = img.data[o+1] = img.data[o+2] = 255; img.data[o+3] = 70; }
+  }
+  ctx.putImageData(img, 0, 0);
+  return overlays[name] = c.toDataURL();
+}
+const svg = document.getElementById("field");
+function drawField() {
+  svg.innerHTML = "";
+  const fairPath = `M0,0 L${-FENCE*S},${-FENCE*S} A${FENCE},${FENCE} 0 0 1 ${FENCE*S},${-FENCE*S} Z`;
+  const defs = el("defs", {}, svg);
+  el("path", {d:fairPath}, el("clipPath", {id:"fair"}, defs));
+  el("rect", {x:-310, y:-430, width:620, height:470, fill:"#10281a"}, svg);
+  const g = el("g", {"clip-path":"url(#fair)"}, svg);
+  el("rect", {x:-310, y:-430, width:620, height:470, fill:"#3f7d3a"}, g);
+  el("circle", {cx:0, cy:0, r:FENCE, fill:"none", stroke:"#8b5a2b", "stroke-width":34, opacity:.8}, g);   // warning track
+  el("circle", {cx:0, cy:-B, r:96, fill:"#c9945f"}, g);                                                  // infield dirt
+  el("path", {d:`M0,${-8} L${B-8},${-B} L0,${-2*B+8} L${-B+8},${-B} Z`, fill:"#3f7d3a"}, g);              // infield grass (same green as the outfield)
+  el("circle", {cx:0, cy:-60.5, r:9, fill:"#c9945f"}, g);                                                 // mound
+  el("circle", {cx:0, cy:-2, r:14, fill:"#c9945f"}, g);                                                   // home dirt
+  // zones for the chosen play: dashed rings around the target base
+  const k = D.params.kinds[state.kind];
+  k.throw.forEach(r => el("circle", {cx:k.tx, cy:-k.ty, r, fill:"none", stroke:"#fff", "stroke-width":1.2, "stroke-dasharray":"5 6", opacity:.5, "pointer-events":"none"}, g));
+  el("image", {x:-310, y:-430, width:620, height:470, href:zoneOverlay(Z.zoneOf(state.x, state.y)), "pointer-events":"none"}, svg);
+  el("path", {d:fairPath, fill:"none", stroke:"#fff", "stroke-width":2.4}, svg);
+  el("path", {d:`M0,0 L${B},${-B} L0,${-2*B} L${-B},${-B} Z`, fill:"none", stroke:"#fff", "stroke-width":1.4, opacity:.85}, svg);
+  [[0,0],[B,B],[0,2*B],[-B,B]].forEach(([x,y]) => el("rect", {x:x-5, y:-y-5, width:10, height:10, fill:"#fff", stroke:"#333", "stroke-width":.8, transform:`rotate(45 ${x} ${-y})`}, svg));
+  el("circle", {class:"pulse", cx:k.tx, cy:-k.ty, r:10, fill:"none", stroke:"#f2c230", "stroke-width":3.5}, svg);
+
+  // runner on base (or the batter at home)
+  const spots = {0:[0,-2], 1:[B,-B], 2:[0,-2*B], 3:[-B,-B]};
+  KINDS[state.kind].runner.forEach(b => {
+    const [x, y] = spots[b];
+    el("circle", {cx:x, cy:y - 10, r:9, fill:"#b3272d", stroke:"#fff", "stroke-width":2}, svg);
+    el("path", {d:`M${x-9},${y-12} a9,9 0 0 1 18,0 z`, fill:"#7f1a1f"}, svg);
+  });
+
+  // throw line and ball
+  const dist = throwDist();
+  el("line", {x1:state.x, y1:-state.y, x2:k.tx, y2:-k.ty, stroke:"#f2c230", "stroke-width":2.4, "stroke-dasharray":"7 5", "pointer-events":"none"}, svg);
+  const mx = (state.x + k.tx) / 2, my = -(state.y + k.ty) / 2;
+  el("rect", {x:mx-30, y:my-11, width:60, height:20, rx:10, fill:"#16301f", stroke:"#f2c230", "stroke-width":1.5}, svg);
+  const lbl = el("text", {x:mx, y:my+4, "text-anchor":"middle", fill:"#fff", "font-size":12, "font-weight":700, "font-family":"Avenir Next, system-ui, sans-serif"}, svg);
+  lbl.textContent = Math.round(dist) + " ft";
+  const ball = el("g", {transform:`translate(${state.x} ${-state.y})`, "pointer-events":"none"}, svg);
+  el("circle", {r:10, fill:"#fff", stroke:"#333", "stroke-width":1.5}, ball);
+  el("path", {d:"M-6,-7 q5,7 0,14 M6,-7 q-5,7 0,14", fill:"none", stroke:"#c0392b", "stroke-width":1.6}, ball);
+}
+
+function place(e) {
+  const pt = svg.createSVGPoint(); pt.x = e.clientX; pt.y = e.clientY;
+  const p = pt.matrixTransform(svg.getScreenCTM().inverse());
+  let x = p.x, y = -p.y;
+  if (y < 4) y = 4;
+  const lim = Math.min(Math.hypot(x, y), FENCE - 6);         // keep it in fair territory, inside the fence
+  const ang = Math.atan2(x, y), maxA = Math.PI / 4 - 0.02;
+  const a = Math.max(-maxA, Math.min(maxA, ang));
+  state.x = Math.sin(a) * lim; state.y = Math.cos(a) * lim;
+  render();
+}
+let dragging = false;
+svg.addEventListener("pointerdown", e => { dragging = true; svg.setPointerCapture(e.pointerId); place(e); });
+svg.addEventListener("pointermove", e => { if (dragging) place(e); });
+svg.addEventListener("pointerup", () => { dragging = false; });
+
+// ---------- result ----------
+function result() {
+  const e = lookup(), n = e.n, take = e.go, safe = e.safe, out = e.out, held = Math.max(0, 100 - take), k = KINDS[state.kind];
+  document.getElementById("q").textContent = k.q;
+  document.getElementById("pct").textContent = Math.round(take) + "%";
+  const avg = M.average(state.kind), diff = take - avg;
+  document.getElementById("verdict").textContent = Math.abs(diff) < 1 ? `About average (${avg.toFixed(0)}% for this play)`
+    : `${Math.abs(diff).toFixed(0)} points ${diff > 0 ? "above" : "below"} the ${avg.toFixed(0)}% average for this play`;
+  document.getElementById("b-safe").style.width = safe + "%";
+  document.getElementById("b-out").style.width = out + "%";
+  document.getElementById("b-held").style.width = held + "%";
+  document.getElementById("k-safe").textContent = safe.toFixed(0) + "%";
+  document.getElementById("k-out").textContent = out.toFixed(0) + "%";
+  document.getElementById("k-held").textContent = held.toFixed(0) + "%";
+  const where = `${state.outs} out${state.outs === 1 ? "" : "s"}, ${HITNAME[state.hit]}`;
+  const zone = Z.zoneOf(state.x, state.y), tb = Z.throwBin(state.kind, state.x, state.y), kk = D.params.kinds[state.kind];
+  document.getElementById("where").textContent = `Fielded in ${zone}, ${(f => f < 0.1 ? "the shortest" : f < 0.35 ? "a short" : f < 0.65 ? "a medium" : f < 0.9 ? "a long" : "the longest")(tb / kk.throw.length)} throw to ${kk.base} (${Math.round(throwDist())} ft)`;
+  const src = document.getElementById("src"), m = D.model.kinds[state.kind].shrink;
+  src.className = "src" + (n >= 10 ? "" : " warn");
+  src.textContent = n === 0
+    ? `No plays look exactly like this, so this is the rate for the ${e.nGroup.toLocaleString()} plays in the same zone and throw distance.`
+    : e.tables.length
+      ? `Averaged from ${e.tables.length} buckets: one with the throw-distance edges moved ${Math.abs(e.tables[0].shift)} ft one way and one ${Math.abs(e.tables[1].shift)} ft the other, so a ball a foot either side of an edge gets nearly the same chance. They hold ${e.tables.map(t => t.n.toLocaleString()).join(" and ")} plays like this (${where}, same zone, exit velocity and hang time), each pulled toward the plays in the same zone and throw distance as if that group had ${m} extra plays.${Math.min(...e.tables.map(t => t.n)) < 10 ? " A bucket is small, so the estimate leans on the larger group." : ""}`
+      : `Based on ${n.toLocaleString()} plays like this (${where}, same zone, throw distance, exit velocity and hang time), pulled toward the ${e.nGroup.toLocaleString()} plays in the same zone and throw distance as if that group had ${m} extra plays.${n < 10 ? " That bucket is small, so the estimate leans on the larger group." : ""}`;
+}
+
+function render() {
+  if (state.kind === "3rd_on_fly" && state.outs === 2) state.outs = 1;
+  // keep the ball in fair territory, in case the play changed
+  if (!fair(state.x, state.y)) { state.x = 55; state.y = 235; }
+  controls(); drawField(); result();
+}
+render();
+</script>
+</body>
+</html>

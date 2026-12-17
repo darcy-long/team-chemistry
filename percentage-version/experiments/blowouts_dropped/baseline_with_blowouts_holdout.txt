@@ -1,0 +1,59 @@
+
+HOLDOUT: choose on 2015-2024 (without 2025), then score on 2025, which the choice never saw
+
+Log loss on the other seasons, each predicted from the rest (* = lowest, so the one chosen)
+
+                                                      1st_on_single  2nd_on_single  1st_on_double     3rd_on_fly   batter_for_2   batter_for_3
+  original                                                  0.5523         0.4674         0.6227         0.2692         0.2552         0.2817 
+  min 10                                                    0.5499         0.4642         0.6142         0.2687         0.2555         0.2810 
+  min 10 + finer throw                                      0.5499         0.4642         0.6142         0.2637*        0.2500         0.2810 
+  shrink 10                                                 0.5491*        0.4636*        0.6114         0.2719         0.2556         0.2801 
+  shrink 10 + finer throw                                   0.5491         0.4636         0.6114         0.2672         0.2498         0.2801 
+  min 10 + finer throw + exit velo + hang time              0.5525         0.4689         0.6164         0.2851         0.2487*        0.2825 
+  shrink 10 + finer throw + exit velo + hang time           0.5507         0.4657         0.6113*        0.2858         0.2498         0.2800*
+
+Log loss on 2025 (* = the one chosen above)
+
+                                                      1st_on_single  2nd_on_single  1st_on_double     3rd_on_fly   batter_for_2   batter_for_3
+  original                                                  0.5415         0.4358         0.5894         0.2321         0.2585         0.2554 
+  min 10                                                    0.5419         0.4344         0.5868         0.2331         0.2579         0.2557 
+  min 10 + finer throw                                      0.5419         0.4344         0.5868         0.2193*        0.2504         0.2557 
+  shrink 10                                                 0.5426*        0.4349*        0.5855         0.2357         0.2589         0.2554 
+  shrink 10 + finer throw                                   0.5426         0.4349         0.5855         0.2240         0.2513         0.2554 
+  min 10 + finer throw + exit velo + hang time              0.5458         0.4374         0.5863         0.2341         0.2458*        0.2575 
+  shrink 10 + finer throw + exit velo + hang time           0.5457         0.4374         0.5858*        0.2436         0.2480         0.2559*
+
+Calibration gap on 2025, in percentage points (lower = predicted chances match what happened)
+
+                                                      1st_on_single  2nd_on_single  1st_on_double     3rd_on_fly   batter_for_2   batter_for_3
+  original                                                  2.3508         1.7052         3.2020         3.5107         1.2014         0.8005 
+  min 10                                                    2.4756         1.7685         3.1107         3.3505         1.1601         1.0415 
+  min 10 + finer throw                                      2.4756         1.7685         3.1107         3.0067*        1.0828         1.0415 
+  shrink 10                                                 2.8367*        2.4666*        3.1532         3.3244         1.4414         0.9214 
+  shrink 10 + finer throw                                   2.8367         2.4666         3.1532         3.3706         1.3137         0.9214 
+  min 10 + finer throw + exit velo + hang time              2.3301         1.5222         2.9828         3.2636         1.0703*        1.1917 
+  shrink 10 + finer throw + exit velo + hang time           3.0685         2.7890         3.7803*        4.8766         1.9570         1.0951*
+
+All play types on 2025 (39,464 chances)
+                 log loss   Brier    gap
+  original         0.3509  0.1096    1.0
+  chosen           0.3443  0.1078    1.2
+  chosen vs original: -0.0066  [-0.0085, -0.0048]  (minus = lower error)
+
+  Predicted vs actual on 2025: plays sorted by predicted chance into 10 equal groups
+                  original                 chosen         
+  group    predicted     went      predicted     went
+  1             0.9%     1.4%           0.6%     1.0%
+  2             1.9%     2.1%           1.7%     1.6%
+  3             4.2%     3.8%           4.2%     4.5%
+  4             9.1%     8.5%           8.9%     7.7%
+  5            14.4%    12.7%          14.9%    13.1%
+  6            23.7%    22.2%          24.6%    22.7%
+  7            37.4%    37.0%          37.8%    37.2%
+  8            55.0%    57.6%          53.2%    55.8%
+  9            79.9%    81.7%          80.2%    82.8%
+  10           94.9%    95.1%          95.2%    95.9%
+
+  chosen: 1st_on_single: shrink 10; 2nd_on_single: shrink 10; 1st_on_double: shrink 10 + finer throw + exit velo + hang time; 3rd_on_fly: min 10 + finer throw; batter_for_2: min 10 + finer throw + exit velo + hang time; batter_for_3: shrink 10 + finer throw + exit velo + hang time
+
+2025 was not used to choose among these, but it was seen earlier in this project, when the candidates were thought up and in every earlier comparison. A season nobody has looked at is the real test.

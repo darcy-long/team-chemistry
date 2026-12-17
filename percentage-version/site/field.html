@@ -1,0 +1,341 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Expected Extra Base Rates by Zone</title>
+<style>
+  :root { --bg:#fbfaf7; --ink:#222; --muted:#6b6b6b; --line:#cfccc3; }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg:#161616; --ink:#ececec; --muted:#9a9a9a; --line:#3a3a3a; }
+  }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font:15px/1.5 Georgia, "Times New Roman", serif; }
+  .wrap { max-width:1060px; margin:0 auto; padding:36px 20px 56px; }
+  h1 { font-size:26px; font-weight:600; margin:0 0 6px; }
+  .lede { color:var(--muted); margin:0 0 22px; }
+  .controls { display:grid; grid-template-columns:auto 1fr; gap:8px 16px; align-items:center; margin-bottom:22px; font-family:system-ui, -apple-system, "Segoe UI", sans-serif; font-size:14px; }
+  .controls > label { color:var(--muted); }
+  .controls .sub { color:var(--muted); font-size:12px; margin-left:4px; align-self:center; }
+  .seg { display:flex; flex-wrap:wrap; gap:6px; }
+  button { font:inherit; color:var(--ink); background:transparent; border:1px solid var(--line); border-radius:3px; padding:4px 10px; cursor:pointer; }
+  button:hover:not(:disabled) { border-color:var(--ink); }
+  button:disabled { opacity:.35; cursor:not-allowed; }
+  button[aria-pressed="true"] { background:var(--ink); border-color:var(--ink); color:var(--bg); }
+  button:focus-visible { outline:2px solid var(--ink); outline-offset:2px; }
+  h2 { font-size:18px; font-weight:600; margin:0; }
+  .meta { color:var(--muted); font-size:14px; margin:2px 0 10px; }
+  svg { width:100%; height:auto; display:block; }
+  .layout { display:grid; grid-template-columns:minmax(0,1fr) 270px; gap:28px; align-items:start; }
+  @media (max-width:820px) { .layout { grid-template-columns:1fr; } }
+  #panel { position:sticky; top:20px; border:1px solid var(--line); padding:16px 18px; font-family:system-ui, -apple-system, "Segoe UI", sans-serif; min-height:300px; }
+  #panel .hint { color:var(--muted); font-size:14px; }
+  #panel .zone { font:600 20px Georgia, serif; margin:0; }
+  #panel .where { color:var(--muted); font-size:13px; margin:2px 0 14px; }
+  #panel .big { font-size:44px; font-weight:700; line-height:1; letter-spacing:-.02em; }
+  #panel .biglab { color:var(--muted); font-size:13px; margin:4px 0 14px; }
+  #panel .stack { display:flex; height:12px; margin:0 0 10px; background:var(--line); }
+  #panel .stack i { display:block; height:100%; }
+  #panel dl { display:grid; grid-template-columns:1fr auto; gap:5px 10px; margin:0; font-size:14px; }
+  #panel dt { display:flex; align-items:center; gap:7px; }
+  #panel dt b { display:inline-block; width:10px; height:10px; }
+  #panel dd { margin:0; font-weight:600; text-align:right; font-variant-numeric:tabular-nums; }
+  #panel .plays { margin-top:14px; padding-top:12px; border-top:1px solid var(--line); font-size:13px; color:var(--muted); line-height:1.5; }
+  #panel .plays b { color:var(--ink); }
+  #panel .warn { color:#b3261e; }
+  .zl { font:600 13px system-ui, sans-serif; letter-spacing:.06em; text-anchor:middle; dominant-baseline:central; fill:var(--muted); pointer-events:none; }
+  .legend { display:flex; align-items:center; gap:10px; margin:10px auto 0; max-width:520px; font:12px system-ui, sans-serif; color:var(--muted); }
+  .bar { flex:1; height:10px; border-radius:5px; }
+  .note { color:var(--muted); font-size:13.5px; margin:14px 0 0; }
+  .pagelinks a { color:#1d5fb0; text-decoration:none; font-weight:600; }
+  .pagelinks a:hover { text-decoration:underline; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Does he go?</h1>
+  <p class="lede pagelinks" style="margin:-6px 0 10px;font-size:14px"><a href="calculator.html">Calculator</a> &nbsp;·&nbsp; <a href="simulator.html">Simulator</a></p>
+  <p class="lede">How often runners went for the extra base, by where the ball was fielded and how far the throw was. MLB Seasons <span style="white-space:nowrap">2015&ndash;2025</span>.</p>
+
+  <div class="controls">
+    <label>Chance</label><div class="seg" id="kinds"></div>
+    <label>Outs</label><div class="seg" id="outs"></div>
+    <label>Hit type</label><div class="seg" id="hit"></div>
+    <label>Exit velocity</label><div class="seg" id="ev"></div>
+    <label>Hang time</label><div class="seg" id="hang"></div>
+    <label>Show</label><div class="seg" id="metric"></div>
+    <label>Color scale</label><div class="seg" id="scale"></div>
+  </div>
+
+  <h2 id="ttl"></h2>
+  <div id="meta" class="meta"></div>
+  <div class="layout">
+    <div>
+      <svg id="field" viewBox="-310 -430 620 470" role="img" aria-label="Baseball field shaded by zone and throw distance"></svg>
+      <div class="legend"><span id="lo">0%</span><div class="bar" id="bar"></div><span id="hi">100%</span></div>
+    </div>
+    <aside id="panel" aria-live="polite"></aside>
+  </div>
+  <p class="note">Hover a spot on the field to see its numbers on the right. Thick gaps are zone borders, and thin lines split the throw distances inside a zone. Color is the share of runners who went for the extra base; being thrown out trying counts as going, so goes for it is safe plus thrown out. Throw distance is measured from where the ball was fielded to the base the runner is heading for (the gold ring).</p>
+</div>
+
+<script src="zones.js"></script>
+<script src="data.js"></script>
+<script>
+const P = PAGE_DATA.params;
+const DATA = PAGE_DATA.field;
+const Z = makeZones(P);
+const KINDS = Object.keys(P.kinds);
+const HITS = {G:"Ground ball", L:"Line drive", F:"Fly ball", P:"Popup", Bunt:"Bunt"};
+const HIT_ORDER = Object.keys(HITS);
+const METRICS = {go:"Goes for it %", safe:"Safe %", out:"Thrown out %"};
+const state = {kind:"1st_on_single", outs:"all", hit:"all", ev:"all", hang:"all", metric:"go", scale:"fixed", hot:null};
+const NS = "http://www.w3.org/2000/svg", FENCE = 400, S = Math.SQRT1_2, B = 90 * S;
+const W = 620, H = 470, X0 = -310, Y0 = -430;   // 1 pixel = 1 foot; svg y = -(feet y)
+const STOPS = [[0,[192,57,43]],[0.5,[242,236,222]],[1,[31,97,163]]];
+
+function rgb(t) {
+  t = Math.max(0, Math.min(1, t));
+  for (let i = 1; i < STOPS.length; i++) if (t <= STOPS[i][0]) {
+    const [t0,c0] = STOPS[i-1], [t1,c1] = STOPS[i], u = (t-t0)/(t1-t0);
+    return c0.map((v,j) => Math.round(v + (c1[j]-v)*u));
+  }
+}
+const css = c => "rgb(" + c.join(",") + ")";
+const textOn = t => (t < 0.28 || t > 0.72) ? "#fff" : "#1d2330";
+
+// ---- raster of the field: which zone and which throw bin each small square is in (K squares per foot, so edges are smooth) ----
+const K = 2, RW = W * K, RH = H * K;
+const ZORDER = P.zoneOrder, zid = new Int8Array(RW * RH).fill(-1), tid = new Int8Array(RW * RH).fill(-1);
+const fx = px => px / K + X0 + 0.5 / K, fy = py => -(py / K + Y0 + 0.5 / K);   // raster square -> feet from home plate
+(function () {
+  const idx = Object.fromEntries(ZORDER.map((z, i) => [z, i]));
+  for (let py = 0; py < RH; py++) for (let px = 0; px < RW; px++) {
+    const x = fx(px), y = fy(py);
+    if (y > 0 && Math.abs(x) <= y && Math.hypot(x, y) <= FENCE) zid[py * RW + px] = idx[Z.zoneOf(x, y)];
+  }
+})();
+function computeThrowBins() {
+  for (let py = 0; py < RH; py++) for (let px = 0; px < RW; px++)
+    if (zid[py * RW + px] >= 0) tid[py * RW + px] = Z.throwBin(state.kind, fx(px), fy(py));
+}
+const BG = (getComputedStyle(document.body).backgroundColor.match(/\d+/g) || [251, 250, 247]).slice(0, 3).map(Number);
+const INK = (getComputedStyle(document.body).color.match(/\d+/g) || [34, 34, 34]).slice(0, 3).map(Number);
+
+const canvas = document.createElement("canvas"); canvas.width = RW; canvas.height = RH;
+const ctx = canvas.getContext("2d");
+// Current view's aggregated cells keyed by z*16 + t, plus overall totals (rebuilt in render() from compact leaf rows).
+let curCells = new Map(), curOverall = {n: 0, go: 0, safe: 0, out: 0};
+function matchRows(k, outs, hit, ev, hang) {
+  const o = outs === "all" ? null : +outs;
+  const h = hit === "all" ? null : HIT_ORDER.indexOf(hit);
+  const e = ev === "all" ? null : +ev;
+  const g = hang === "all" ? null : +hang;
+  const rows = DATA[k].rows;
+  let total = 0;
+  for (let i = 0; i < rows.length; i++) {
+    const r = rows[i];
+    if (o !== null && r[0] !== o) continue;
+    if (h !== null && r[1] !== h) continue;
+    if (e !== null && r[2] !== e) continue;
+    if (g !== null && r[3] !== g) continue;
+    total += r[6];
+  }
+  return total;
+}
+function rebuildCells() {
+  const o = state.outs === "all" ? null : +state.outs;
+  const h = state.hit === "all" ? null : HIT_ORDER.indexOf(state.hit);
+  const e = state.ev === "all" ? null : +state.ev;
+  const g = state.hang === "all" ? null : +state.hang;
+  const acc = new Map();
+  let tn = 0, tw = 0, ts = 0, to = 0;
+  for (const r of DATA[state.kind].rows) {
+    if (o !== null && r[0] !== o) continue;
+    if (h !== null && r[1] !== h) continue;
+    if (e !== null && r[2] !== e) continue;
+    if (g !== null && r[3] !== g) continue;
+    const key = r[4] * 16 + r[5];
+    let c = acc.get(key);
+    if (!c) { c = [0, 0, 0, 0]; acc.set(key, c); }
+    c[0] += r[6]; c[1] += r[7]; c[2] += r[8]; c[3] += r[9];
+    tn += r[6]; tw += r[7]; ts += r[8]; to += r[9];
+  }
+  curCells = new Map();
+  for (const [key, [n, w, s, x]] of acc) {
+    curCells.set(key, {n, go: +(w / n * 100).toFixed(1), safe: +(s / n * 100).toFixed(1), out: +(x / n * 100).toFixed(1)});
+  }
+  curOverall = tn ? {n: tn, go: tw / tn * 100, safe: ts / tn * 100, out: to / tn * 100} : {n: 0, go: 0, safe: 0, out: 0};
+}
+function cellOf(z, t) { return curCells.get(z * 16 + t); }
+
+function paint(rng) {
+  const img = ctx.createImageData(RW, RH), m = state.metric, [lo, hi] = rng, hot = state.hot;
+  const cache = {}, D = 2 * K / 2;       // zone borders are about 2 feet wide
+  const differs = (arr, i, v, step) => { const j = i + step; return j >= 0 && j < arr.length && arr[j] !== v; };
+  for (let i = 0; i < RW * RH; i++) {
+    const z = zid[i]; if (z < 0) continue;
+    const t = tid[i], key = z * 8 + t, px = i % RW;
+    if (!(key in cache)) { const c = cellOf(z, t); cache[key] = c && c[m] !== null ? rgb((c[m] - lo) / (hi - lo)) : [200, 198, 190]; }
+    let [r, g, b] = cache[key], a = 255;
+    const inHot = hot && hot[0] === z && hot[1] === t;
+    // is a square within D of a different zone (a zone border), or of a different throw bin (a thin border)?
+    let zb = false, tb = false;
+    for (const st of [D, -D, D * RW, -D * RW]) {
+      if (st === D && px + D >= RW || st === -D && px - D < 0) continue;
+      const j = i + st;
+      if (j < 0 || j >= RW * RH) continue;
+      if (zid[j] !== z) zb = true; else if (tid[j] !== t) tb = true;
+    }
+    if (zb) { [r, g, b] = BG; a = 255; }
+    else if (tb) { r = r * .55 + BG[0] * .45; g = g * .55 + BG[1] * .45; b = b * .55 + BG[2] * .45; }
+    if (hot && !inHot) a = 120;                       // fade everything but the spot you are on
+    if (inHot) {                                        // outline the spot you are on
+      let edge = false;
+      for (const st of [K, -K, K * RW, -K * RW]) { const j = i + st; if (j >= 0 && j < RW * RH && (zid[j] !== z || tid[j] !== t)) edge = true; }
+      if (edge) { [r, g, b] = INK; a = 255; }
+    }
+    const o = i * 4; img.data[o] = r; img.data[o + 1] = g; img.data[o + 2] = b; img.data[o + 3] = a;
+  }
+  ctx.putImageData(img, 0, 0);
+  document.getElementById("rast").setAttribute("href", canvas.toDataURL());
+}
+
+function seg(id, items, key, noteText) {
+  const root = document.getElementById(id); root.innerHTML = "";
+  items.forEach(([val, label, off, tip]) => {
+    const b = document.createElement("button");
+    b.textContent = label; b.setAttribute("aria-pressed", String(state[key] === val));
+    if (off) { b.disabled = true; b.title = tip || "No plays with the other choices you have selected"; }
+    b.onclick = () => { state[key] = val; state.hot = null; render(); };
+    root.appendChild(b);
+  });
+  if (noteText) { const s = document.createElement("span"); s.className = "sub"; s.textContent = noteText; root.appendChild(s); }
+}
+function el(tag, attrs, parent) { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); if (parent) parent.appendChild(e); return e; }
+
+function buildSvg() {
+  const svg = document.getElementById("field"); svg.innerHTML = "";
+  el("rect", {x:X0, y:Y0, width:W, height:H, fill:"#2b3a2f", opacity:0}, svg);
+  el("image", {id:"rast", x:X0, y:Y0, width:W, height:H}, svg);
+  el("path", {d:`M0,0 L${-FENCE*S},${-FENCE*S} A${FENCE},${FENCE} 0 0 1 ${FENCE*S},${-FENCE*S} Z`, fill:"none", stroke:"rgba(120,120,120,.55)", "stroke-width":1.5, "pointer-events":"none"}, svg);
+  el("path", {d:`M0,0 L${B},${-B} L0,${-2*B} L${-B},${-B} Z`, fill:"none", stroke:"rgba(255,255,255,.9)", "stroke-width":1.4, "pointer-events":"none"}, svg);
+  el("circle", {cx:0, cy:-60.5, r:4.5, fill:"rgba(255,255,255,.9)", "pointer-events":"none"}, svg);                               // mound
+  [[B,B],[0,2*B],[-B,B]].forEach(([x,y]) => el("rect", {x:x-4.5, y:-y-4.5, width:9, height:9, fill:"#fff", stroke:"#555", "stroke-width":.8, transform:`rotate(45 ${x} ${-y})`, "pointer-events":"none"}, svg));
+  el("path", {d:"M0,-0 L-5.5,-5.5 L-5.5,-11 L5.5,-11 L5.5,-5.5 Z", transform:"translate(0 8)", fill:"#fff", stroke:"#555", "stroke-width":.8, "pointer-events":"none"}, svg);   // home plate
+  el("circle", {id:"target", r:9, fill:"none", stroke:"#ffd400", "stroke-width":3, "pointer-events":"none"}, svg);
+  // one label per sector, just outside the fence
+  const cuts = [-45, ...P.sprayUppers, 45], mids = cuts.slice(1).map((c, i) => (c + cuts[i]) / 2);
+  P.sprayZones.forEach((name, i) => { const a = mids[i] * Math.PI / 180;
+    const t = el("text", {x:Math.sin(a) * (FENCE + 18), y:-Math.cos(a) * (FENCE + 18), class:"zl"}, svg); t.textContent = name; });
+  svg.onmousemove = e => {
+    const pt = svg.createSVGPoint(); pt.x = e.clientX; pt.y = e.clientY;
+    const p = pt.matrixTransform(svg.getScreenCTM().inverse());
+    const px = Math.floor((p.x - X0) * K), py = Math.floor((p.y - Y0) * K);
+    const i = py * RW + px, z = px >= 0 && px < RW && py >= 0 && py < RH ? zid[i] : -1;
+    if (z < 0) { setHot(null); return; }
+    setHot([z, tid[i]], e);
+  };
+  svg.onmouseleave = () => setHot(null);
+  svg.onclick = svg.onmousemove;   // tap on a touch screen
+}
+
+const C_SAFE = "rgb(31,97,163)", C_OUT = "rgb(192,57,43)", C_HELD = "#b9b6ab";
+const METRIC_COPY = {
+  go:   {big: "went for the extra base", verb: "went for it"},
+  safe: {big: "made the extra base safely", verb: "were safe"},
+  out:  {big: "were thrown out trying", verb: "were thrown out"},
+};
+const plays = (k, o, h, e, g) => matchRows(k, o, h, e, g);
+function overall() { return curOverall; }
+function filterSummary() {
+  const fd = DATA[state.kind], parts = [state.outs === "all" ? "all outs" : state.outs + " out" + (state.outs === "1" ? "" : "s")];
+  if (state.hit !== "all") parts.push(HITS[state.hit].toLowerCase());
+  if (state.ev !== "all") parts.push(fd.evLabels[+state.ev]);
+  if (state.hang !== "all") parts.push("hang time " + fd.hangLabels[+state.hang].toLowerCase());
+  return parts.join(", ");
+}
+function showPanel(h) {
+  const el = document.getElementById("panel"), k = P.kinds[state.kind], o = overall(), m = state.metric, mc = METRIC_COPY[m];
+  const fmtPct = v => (m === "out" ? v.toFixed(1) : Math.round(v)) + "%";
+  const fmtDiff = d => m === "out" ? (Math.abs(d) < 0.05 ? "about the same" : Math.abs(d).toFixed(1) + " points " + (d > 0 ? "higher" : "lower"))
+    : (Math.abs(d) < 0.5 ? "about the same" : Math.abs(Math.round(d)) + " points " + (d > 0 ? "higher" : "lower"));
+  const outsTxt = filterSummary();
+  if (!h) {
+    el.innerHTML = !o.n ? `<p class="hint">No plays for this combination (${outsTxt}).</p>`
+      : `<p class="hint">Hover over the field to see the numbers for that spot.</p>
+      <div class="plays" style="border:0;padding:0;margin-top:18px">For reference, across the whole field (${outsTxt}): <b>${fmtPct(o[m])}</b> of ${o.n.toLocaleString()} runners ${mc.verb}.</div>`;
+    return;
+  }
+  const c = cellOf(h[0], h[1]);
+  const head = `<p class="zone">${ZORDER[h[0]]}</p><p class="where">${rangeLabel(h[1])} ft throw to ${k.base} (T${h[1] + 1})</p>`;
+  if (!c) { el.innerHTML = head + `<p class="hint">No plays here.</p>`; return; }
+  const held = Math.max(0, +(100 - c.go).toFixed(1)), count = Math.round(c.n * c[m] / 100), diff = c[m] - o[m];
+  el.innerHTML = head +
+    `<div class="big">${fmtPct(c[m])}</div><div class="biglab">${mc.big}</div>
+     <div class="stack" role="img" aria-label="Safe ${c.safe}%, thrown out ${c.out}%, held ${held}%"><i style="width:${c.safe}%;background:${C_SAFE}"></i><i style="width:${c.out}%;background:${C_OUT}"></i><i style="width:${held}%;background:${C_HELD}"></i></div>
+     <dl><dt><b style="background:${C_SAFE}"></b>Safe</dt><dd>${c.safe}%</dd>
+         <dt><b style="background:${C_OUT}"></b>Thrown out</dt><dd>${c.out}%</dd>
+         <dt><b style="background:${C_HELD}"></b>Held</dt><dd>${held}%</dd></dl>
+     <div class="plays"><b>${c.n.toLocaleString()}</b> plays, about ${count.toLocaleString()} ${mc.verb}.${c.n < 30 ? ' <span class="warn">Only ' + c.n + ' plays, so treat this as rough.</span>' : ""}<br>
+       The whole field averages ${fmtPct(o[m])}, so this spot is ${fmtDiff(diff)}.</div>`;
+}
+function setHot(h, e) {
+  const same = state.hot && h && state.hot[0] === h[0] && state.hot[1] === h[1];
+  state.hot = h;
+  if (!same) { paint(currentRange()); showPanel(h); }
+}
+const tbins = () => Array.from({length:P.kinds[state.kind].throw.length + 1}, (_, i) => i);
+function rangeLabel(t) {
+  const u = P.kinds[state.kind].throw.map(Math.round);   // shown to the nearest foot; the real cut points are exact
+  return t === 0 ? "under " + u[0] : t === u.length ? "over " + u[u.length-1] : u[t-1] + "–" + u[t];
+}
+function currentRange() {
+  if (state.scale === "fixed") return [0, 100];
+  const v = []; ZORDER.forEach((_, z) => tbins().forEach(t => { const c = cellOf(z, t); if (c && c[state.metric] !== null && c.n >= 30) v.push(c[state.metric]); }));
+  if (!v.length) return [0, 100];
+  const lo = Math.min(...v), hi = Math.max(...v); return [lo, hi - lo < 1 ? lo + 1 : hi];
+}
+
+function render() {
+  const fd = DATA[state.kind];
+  if (state.ev !== "all" && (+state.ev < 0 || +state.ev >= fd.evLabels.length)) state.ev = "all";
+  if (state.hang !== "all" && (+state.hang < 0 || +state.hang >= fd.hangLabels.length)) state.hang = "all";
+  // never land on a combination with no plays (after changing the chance, or from a link): relax filters back to All
+  if (!plays(state.kind, state.outs, state.hit, state.ev, state.hang)) {
+    state.hang = "all";
+    if (!plays(state.kind, state.outs, state.hit, state.ev, state.hang)) state.ev = "all";
+    if (!plays(state.kind, state.outs, state.hit, state.ev, state.hang)) state.outs = "all";
+    if (!plays(state.kind, state.outs, state.hit, state.ev, state.hang)) state.hit = "all";
+  }
+  rebuildCells();
+  const d = P.kinds[state.kind], m = state.metric, [lo, hi] = currentRange();
+  seg("kinds", KINDS.map(k => [k, P.kinds[k].short || P.kinds[k].title]), "kind");
+  seg("outs", [["all","All"], ...["0","1","2"].map(o => [o, o, !plays(state.kind, o, state.hit, state.ev, state.hang)])], "outs");
+  seg("hit", [["all","All"], ...Object.entries(HITS).map(([h, name]) => [h, name, !plays(state.kind, state.outs, h, state.ev, state.hang)])], "hit");
+  seg("ev", [["all","All"], ...fd.evLabels.map((lbl, i) => [String(i), lbl, !plays(state.kind, state.outs, state.hit, String(i), state.hang)])], "ev",
+      fd.evInModel ? "" : "(not in recipe — shown for exploration)");
+  seg("hang", [["all","All"], ...fd.hangLabels.map((lbl, i) => [String(i), lbl, !plays(state.kind, state.outs, state.hit, state.ev, String(i)),
+      fd.hangAirOnly ? "Air balls only (line drives, fly balls, popups)" : ""])], "hang",
+      fd.hangAirOnly ? "(air balls only)" : "");
+  seg("metric", Object.entries(METRICS), "metric");
+  seg("scale", [["fixed","0–100%"],["fit","Fit to this view"]], "scale");
+  document.getElementById("lo").textContent = Math.round(lo) + "%";
+  document.getElementById("hi").textContent = Math.round(hi) + "%";
+  document.getElementById("bar").style.background = `linear-gradient(90deg,${css(rgb(0))},${css(rgb(.5))},${css(rgb(1))})`;
+  document.getElementById("ttl").textContent = d.title;
+  document.getElementById("meta").textContent = overall().n.toLocaleString() + " plays · throws measured to " + d.base;
+  computeThrowBins();
+  const tg = document.getElementById("target"); tg.setAttribute("cx", d.tx); tg.setAttribute("cy", -d.ty);
+
+  paint([lo, hi]);
+  showPanel(state.hot);
+}
+// a link can start with choices set, e.g. field.html?kind=2nd_on_single&outs=2&hit=G&ev=1&hang=0&hot=RF%20far,1
+try { const u = new URLSearchParams(location.search); for (const k of ["kind", "outs", "hit", "ev", "hang", "metric"]) if (u.has(k)) state[k] = u.get(k); } catch (e) {}
+try { const q = new URLSearchParams(location.search).get("hot"); if (q) { const [zn, tb] = q.split(","); if (ZORDER.includes(zn)) state.hot = [ZORDER.indexOf(zn), +tb]; } } catch (e) {}
+buildSvg();
+render();
+</script>
+</body>
+</html>

@@ -1,0 +1,50 @@
+
+COMBINATIONS of each play type's best single changes (change = log loss from the start, minus = lower)
+
+1st_on_single
+  A = soft edges -15, -5, +5, +15
+           log loss   change seasons  odd yrs even yrs buckets   min median    max
+  start      0.5482                                        835     1     18  2,409
+  A          0.5474  -0.0008    9/10  -0.0010  -0.0004     835     1     18  2,409
+
+2nd_on_single
+  A = outs 0 | 1 | 2   B = add hang time
+           log loss   change seasons  odd yrs even yrs buckets   min median    max
+  start      0.4562                                        552     1     36  2,236
+  A          0.4528  -0.0034   10/10  -0.0036  -0.0030     777     1     28  1,940
+  B          0.4557  -0.0005    6/10  +0.0001  -0.0015     862     1     21  1,970
+  A+B        0.4529  -0.0033    9/10  -0.0030  -0.0040   1,199     1     17  1,696
+
+1st_on_double
+  A = soft edges -15, -5, +5, +15
+           log loss   change seasons  odd yrs even yrs buckets   min median    max
+  start      0.6070                                        507     1      8    672
+  A          0.6054  -0.0016   10/10  -0.0020  -0.0011     507     1      8    672
+
+3rd_on_fly
+  A = soft edges -15, -5, +5, +15
+           log loss   change seasons  odd yrs even yrs buckets   min median    max
+  start      0.2417                                        438     1     19    321
+  A          0.2400  -0.0017    8/10  -0.0013  -0.0022     438     1     19    321
+
+batter_for_2
+  A = drop outs   B = add hang time
+           log loss   change seasons  odd yrs even yrs buckets   min median    max
+  start      0.2389                                      1,707     1     19  8,582
+  A          0.2378  -0.0012   10/10  -0.0012  -0.0011     977     1     22 11,585
+  B          0.2387  -0.0002    7/10  -0.0002  -0.0003   2,425     1     15  7,908
+  A+B        0.2372  -0.0017   10/10  -0.0016  -0.0018   1,399     1     19 10,690
+
+batter_for_3
+  A = add launch angle   B = drop outs   C = zone -> field side
+           log loss   change seasons  odd yrs even yrs buckets   min median    max
+  start      0.2738                                        759     1      9  1,685
+  A          0.2717  -0.0020    8/10  -0.0015  -0.0028   1,083     1      7  1,066
+  B          0.2732  -0.0006    7/10  -0.0007  -0.0005     445     1     13  2,224
+  C          0.2736  -0.0002    4/10  -0.0003  +0.0000     356     1     18  1,866
+  A+B        0.2707  -0.0031    9/10  -0.0029  -0.0033     645     1      9  1,408
+  A+C        0.2712  -0.0026    8/10  -0.0026  -0.0027     532     1     13  1,182
+  B+C        0.2731  -0.0006    5/10  -0.0011  +0.0001     201     1     28  2,458
+  A+B+C      0.2707  -0.0031    7/10  -0.0035  -0.0024     306     1     19  1,554
+
+The best changes were picked using these same seasons, so these numbers are somewhat optimistic.

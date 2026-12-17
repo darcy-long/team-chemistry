@@ -1,0 +1,43 @@
+370,935 chances, 2015-2025. Each season is predicted from the others. Lower log loss / Brier / gap = closer to what happened.
+
+START
+  1st_on_single  outs_group + hittype + zone + throw_dist (5 equal groups) + sc_launch_speed (cut at 95) + hang_time_air (2 equal groups)   [min 1, shrink 5, falls back to throw_dist + zone, soft throw edges -5, +5 ft]
+  2nd_on_single  outs_group + hittype + zone + throw_dist (3 equal groups) + sc_launch_speed (cut at 95) + hang_time_air (2 equal groups)   [min 1, shrink 5, falls back to throw_dist + zone, soft throw edges -5, +5 ft]
+  1st_on_double  outs_group + hittype + zone + throw_dist (3 equal groups) + sc_launch_speed (cut at 95) + hang_time_air (2 equal groups)   [min 1, shrink 5, falls back to throw_dist + zone, soft throw edges -5, +5 ft]
+  3rd_on_fly     outs_pre + hittype + zone + throw_dist (7 equal groups) + hang_time (2 equal groups)   [min 1, shrink 5, falls back to throw_dist + zone, soft throw edges -5, +5 ft]
+  batter_for_2   outs_group + hittype + zone + throw_dist (7 equal groups) + sc_launch_speed (cut at 95) + hang_time_air (3 equal groups)   [min 1, shrink 5, falls back to throw_dist + zone, soft throw edges -5, +5 ft]
+  batter_for_3   outs_group + hittype + zone + throw_dist (5 equal groups) + sc_launch_speed (cut at 95) + hang_time (2 equal groups)   [min 1, shrink 5, falls back to throw_dist + zone, soft throw edges -5, +5 ft]
+
+                   plays   went  log loss   Brier    gap buckets   min median    max
+  1st_on_single   68,306  34.1%    0.5482  0.1847    0.5     835     1     18  2,409
+  2nd_on_single   44,746  62.5%    0.4562  0.1497    0.9     552     1     36  2,236
+  1st_on_double   21,881  45.7%    0.6070  0.2098    2.1     507     1      8    672
+  3rd_on_fly      14,295  80.5%    0.2417  0.0740    0.7     438     1     19    321
+  batter_for_2   177,179  23.6%    0.2389  0.0693    0.2   1,707     1     19  8,582
+  batter_for_3    44,528   9.3%    0.2738  0.0781    0.7     759     1      9  1,685
+
+ONE CHANGE AT A TIME: change in log loss from the start (minus = lower error)
+
+                              1st_on_single  2nd_on_single  1st_on_double     3rd_on_fly   batter_for_2   batter_for_3
+  drop outs                         +0.0111        +0.0871        +0.0367        +0.0018        -0.0012        -0.0006
+  outs 0 | 1 | 2                    +0.0009        -0.0034        +0.0010           same        +0.0013        +0.0016
+  outs 0-1 | 2                         same           same           same        +0.0018           same           same
+  drop hit type                     +0.0028        +0.0023        -0.0008        -0.0000        +0.0022        +0.0040
+  drop zone                         +0.0298        +0.0486        +0.0108        +0.0023        +0.0633        +0.0041
+  drop throw                        +0.0144        +0.0072        +0.0119        +0.2185        +0.0618        +0.0066
+  throw in 3                        +0.0033           same           same        +0.0291        +0.0120        +0.0014
+  throw in 7                        -0.0001        +0.0017        -0.0000           same           same        -0.0000
+  zone -> field side                +0.0190        +0.0353        +0.0046        +0.0008        +0.0525        -0.0002
+  zone -> infield/outfield          +0.0268        +0.0118        +0.0101        +0.0023        +0.0613        +0.0040
+  zone -> fielder gap               -0.0004        +0.0329        +0.0103        +0.0023        +0.0177        +0.0026
+  zone -> corner / gap / infield        +0.0264        +0.0141        -0.0008        -0.0014        +0.0449        +0.0024
+  add hard hit                         same           same           same        +0.0007           same           same
+  add launch angle                  +0.0001        +0.0014        -0.0010        -0.0010        +0.0008        -0.0020
+  add hang time                     -0.0004        -0.0005        +0.0011        +0.0013        -0.0002        -0.0001
+  min 10 per bucket                 +0.0006        +0.0012        +0.0013        +0.0008        +0.0014        +0.0008
+  no soft edges                     +0.0020        +0.0010        +0.0014        +0.0068        +0.0026        +0.0010
+  soft edges -10, 0, +10            -0.0005        -0.0005        -0.0008        -0.0010        -0.0007        -0.0006
+  soft edges -15, -5, +5, +15        -0.0008        -0.0005        -0.0016        -0.0017        -0.0009        -0.0006
+  shrink 5                             same           same           same           same           same           same
+  shrink 10                         +0.0000        +0.0015        +0.0002        -0.0002        +0.0004        -0.0001
+  shrink 20                         +0.0003        +0.0051        +0.0013        +0.0001        +0.0011        -0.0000

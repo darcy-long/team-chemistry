@@ -1,0 +1,6 @@
+1st_on_double    507 buckets for  21,881 plays: smallest   1, median    8, largest    672; plays in buckets under 5:  1.8%, under 10:  4.1%
+1st_on_single    835 buckets for  68,306 plays: smallest   1, median   18, largest  2,409; plays in buckets under 5:  0.7%, under 10:  1.5%
+2nd_on_single    552 buckets for  44,746 plays: smallest   1, median   36, largest  2,236; plays in buckets under 5:  0.6%, under 10:  1.3%
+3rd_on_fly       438 buckets for  14,295 plays: smallest   1, median   19, largest    321; plays in buckets under 5:  1.6%, under 10:  3.6%
+batter_for_2   1,707 buckets for 177,179 plays: smallest   1, median   19, largest  8,582; plays in buckets under 5:  0.6%, under 10:  1.1%
+batter_for_3     759 buckets for  44,528 plays: smallest   1, median    9, largest  1,685; plays in buckets under 5:  1.3%, under 10:  2.7%

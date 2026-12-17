@@ -1,0 +1,352 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Extra Base Simulator</title>
+<style>
+  :root {
+    --cream:#fbf5e4; --paper:#fffaf0; --ink:#26211a; --muted:#7a6f5c; --line:#e3d8bd;
+    --navy:#16301f; --red:#b3272d; --gold:#f2c230;
+  }
+  * { box-sizing:border-box; }
+  [hidden] { display:none !important; }
+  body { margin:0; background:var(--cream); color:var(--ink);
+         font:15px/1.4 "Avenir Next", "Trebuchet MS", system-ui, sans-serif;
+         background-image:radial-gradient(rgba(0,0,0,.035) 1px, transparent 1px); background-size:14px 14px; }
+  .wrap { max-width:1100px; margin:0 auto; padding:18px 16px 40px; }
+  header { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px; margin-bottom:14px; }
+  h1 { margin:0; font:800 28px/1.1 Georgia, "Rockwell", serif; }
+  h1 small { display:block; font:600 13px "Avenir Next", system-ui, sans-serif; color:var(--muted); letter-spacing:.08em; text-transform:uppercase; margin-top:4px; }
+  a { color:var(--red); font-weight:600; }
+  .main { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.35fr); gap:16px; align-items:start; }
+  @media (max-width:800px) { .main { grid-template-columns:1fr; } }
+  .panel { background:var(--paper); border:2px solid var(--ink); border-radius:16px; padding:14px; box-shadow:5px 5px 0 var(--ink); }
+  .step { margin-bottom:14px; }
+  .step > b { display:flex; align-items:center; gap:8px; font:700 13px "Avenir Next", system-ui, sans-serif; text-transform:uppercase; letter-spacing:.07em; margin-bottom:6px; }
+  .step > b i { font-style:normal; background:var(--ink); color:var(--cream); width:20px; height:20px; border-radius:50%; display:grid; place-items:center; font-size:12px; }
+  .pills { display:flex; flex-wrap:wrap; gap:6px; }
+  button.pill, button.chip { font:inherit; font-weight:600; color:var(--ink); background:var(--cream); border:2px solid var(--ink); border-radius:999px; padding:5px 11px; cursor:pointer; }
+  button.chip { font-size:12px; padding:2px 8px; border-width:1.5px; font-weight:500; }
+  button.pill[aria-pressed="true"] { background:var(--red); color:#fff; box-shadow:2px 2px 0 var(--ink); }
+  button:disabled { opacity:.35; cursor:not-allowed; }
+  button:focus-visible, input:focus-visible { outline:3px solid var(--gold); outline-offset:2px; }
+  .outs { display:flex; gap:10px; }
+  .outs button { width:44px; height:44px; border-radius:50%; border:2px solid var(--ink); background:var(--cream); font:800 16px Georgia, serif; cursor:pointer; color:var(--ink); }
+  .outs button[aria-pressed="true"] { background:var(--gold); box-shadow:2px 2px 0 var(--ink); }
+  .fields { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+  .fields label { display:block; font-weight:600; font-size:13px; margin-bottom:3px; }
+  .fields input { width:100%; font:inherit; font-weight:700; padding:7px 9px; border:2px solid var(--ink); border-radius:8px; background:#fff; color:var(--ink); }
+  .help { font-size:12px; color:var(--muted); margin-top:3px; }
+  .chips { display:flex; flex-wrap:wrap; gap:4px; margin-top:6px; }
+  .go { width:100%; font:800 18px Georgia, serif; color:#fff; background:var(--red); border:2px solid var(--ink); border-radius:12px; padding:11px; cursor:pointer; box-shadow:3px 3px 0 var(--ink); }
+  .go:active { transform:translate(2px,2px); box-shadow:1px 1px 0 var(--ink); }
+  .go:focus-visible { outline:3px solid var(--gold); outline-offset:2px; }
+  .err { color:var(--red); font-weight:600; margin-top:8px; min-height:1.2em; }
+  .stage { background:var(--navy); border-radius:16px; padding:10px; box-shadow:0 6px 0 rgba(0,0,0,.18); color:#f4f1e4; }
+  .empty { display:grid; place-items:center; text-align:center; min-height:300px; padding:20px; color:#cfe3cf; }
+  .empty b { display:block; font:800 22px Georgia, serif; color:var(--gold); margin-bottom:6px; }
+  svg { width:100%; height:auto; display:block; border-radius:10px; }
+  .result { padding:10px 4px 4px; }
+  .lab { font-size:12px; letter-spacing:.1em; text-transform:uppercase; color:#b8d4b8; }
+  .big { font:800 52px/1 Georgia, serif; color:var(--gold); text-shadow:0 3px 0 rgba(0,0,0,.35); margin:2px 0; font-variant-numeric:tabular-nums; }
+  .compare { font:600 15px Georgia, serif; margin-bottom:10px; }
+  .grid { display:grid; grid-template-columns:repeat(20, 1fr); gap:3px; max-width:520px; }
+  .grid span { aspect-ratio:1; border-radius:50%; }
+  .keys { display:flex; flex-wrap:wrap; gap:4px 14px; margin-top:8px; font-size:13px; }
+  .keys i { display:inline-block; width:10px; height:10px; border-radius:50%; margin-right:5px; }
+  .src { margin-top:10px; font-size:12.5px; color:#b8d4b8; border-top:1px dashed rgba(255,255,255,.25); padding-top:8px; }
+  .warn { color:#ffd9a0; }
+  .runrow { display:flex; align-items:center; gap:10px; flex-wrap:wrap; margin:10px 0 6px; }
+  .again { font:700 14px inherit; color:var(--ink); background:var(--gold); border:2px solid #0d1f14; border-radius:999px; padding:5px 12px; cursor:pointer; }
+  .again:focus-visible { outline:3px solid #fff; outline-offset:2px; }
+  #thisrun { font:700 17px Georgia, serif; min-height:1.3em; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>Extra Base Simulator<small>Enter the play, run it, watch what happens. Based on MLB 2015&ndash;2025 (no 2020), blowouts left out.</small></h1>
+    <span><a href="calculator.html">Calculator</a> &nbsp;·&nbsp; <a href="field.html">Zones map</a></span>
+  </header>
+
+  <div class="main">
+    <form class="panel" id="form" autocomplete="off">
+      <div class="step"><b><i>1</i> Who is on base?</b><div class="pills" id="bases"></div></div>
+      <div class="step"><b><i>2</i> The hit</b><div class="pills" id="hits"></div></div>
+      <div class="step"><b><i>3</i> Outs</b><div class="outs" id="outs"></div></div>
+      <div class="step"><b><i>4</i> How was it hit?</b><div class="pills" id="types"></div>
+        <div class="fields" style="margin-top:8px">
+          <div><label for="ev">Exit velocity (mph)</label><input id="ev" type="number" step="1" min="40" max="120" inputmode="numeric" required>
+            <div class="help">a hard hit ball is over 95</div></div>
+          <div><label for="la">Launch angle (degrees)</label><input id="la" type="number" step="1" min="-30" max="90" inputmode="numeric" required>
+            <div class="help">ground ball under 10, line drive 10–25, fly 25–50</div></div>
+        </div>
+      </div>
+      <div class="step"><b><i>5</i> Where did it land?</b>
+        <div class="fields">
+          <div><label for="dir">Direction (degrees)</label><input id="dir" type="number" step="1" min="-45" max="45" inputmode="numeric" required>
+            <div class="help">−45 left field line, 0 center, +45 right field line</div></div>
+          <div><label for="dist">Distance from home (ft)</label><input id="dist" type="number" step="1" min="20" max="400" inputmode="numeric" required>
+            <div class="help">infield about 100–150, outfield 200–400</div></div>
+        </div>
+        <div class="chips" id="chips"></div>
+      </div>
+      <button class="go" type="submit">⚾ Run the play</button>
+      <div class="err" id="err" role="alert"></div>
+    </form>
+
+    <div class="stage">
+      <div class="empty" id="empty"><div><b>Ready when you are</b>Fill in the play on the left, then press Run (or hit Enter).</div></div>
+      <div id="out" hidden>
+        <svg id="field" viewBox="-310 -430 620 470" role="img" aria-label="Animation of the play"></svg>
+        <div class="runrow"><button class="again" id="again" type="button">↻ Run it again</button><span id="thisrun" aria-live="polite"></span></div>
+        <div class="result" aria-live="polite">
+          <div class="lab" id="q"></div>
+          <div class="big" id="pct"></div>
+          <div class="compare" id="compare"></div>
+          <div class="lab" style="margin-bottom:6px">Out of 100 runners in this spot</div>
+          <div class="grid" id="grid"></div>
+          <div class="keys">
+            <span><i style="background:#3fae63"></i>Expected safe <b id="k-safe"></b></span>
+            <span><i style="background:#d6453d"></i>Expected thrown out <b id="k-out"></b></span>
+            <span><i style="background:#7d8a80"></i>Expected held <b id="k-held"></b></span>
+          </div>
+          <div class="src" id="src"></div>
+          <div class="src" style="border:0;margin-top:2px;padding-top:0">"Goes for it" counts a runner thrown out trying, so it is safe plus thrown out.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="zones.js"></script>
+<script src="data.js"></script>
+<script src="model.js"></script>
+<script>
+const D = PAGE_DATA;
+const Z = makeZones(D.params);
+const M = makeModel(D.model, Z);
+const TYPICAL_ANGLE = {G:0, L:15, F:30, P:55};   // a typical launch angle for each hit type
+const NS = "http://www.w3.org/2000/svg", FENCE = 400, S = Math.SQRT1_2, B = 90 * S;
+const BASE = {home:[0,0], first:[B,B], second:[0,2*B], third:[-B,B]};
+const NAME = {home:"home", first:"1st", second:"2nd", third:"3rd"};
+
+// the play: who is on base + what was hit -> the kind of chance
+const KIND = {
+  "1":{single:"1st_on_single", double:"1st_on_double"},
+  "2":{single:"2nd_on_single"},
+  "3":{fly:"3rd_on_fly"},
+  "0":{single:"batter_for_2", double:"batter_for_3"},
+};
+const HITLABEL = {single:"Single", double:"Double", fly:"Fly out (caught)"};
+const BASELABEL = {"1":"Runner on 1st", "2":"Runner on 2nd", "3":"Runner on 3rd", "0":"Bases empty"};
+// each runner's route: start, then the bases up to the extra base; he is "held" at route[hold]
+const ROUTE = {
+  "1st_on_single": {r:["first","second","third"], hold:1},
+  "1st_on_double": {r:["first","second","third","home"], hold:2},
+  "2nd_on_single": {r:["second","third","home"], hold:1},
+  "3rd_on_fly":    {r:["third","home"], hold:0},
+  "batter_for_2":  {r:["home","first","second"], hold:1},
+  "batter_for_3":  {r:["home","first","second","third"], hold:2},
+};
+const QTEXT = {
+  "1st_on_single":"Expected chance the runner on 1st goes for 3rd", "1st_on_double":"Expected chance the runner on 1st goes for home",
+  "2nd_on_single":"Expected chance the runner on 2nd goes for home", "3rd_on_fly":"Expected chance the runner on 3rd tags up and goes home",
+  "batter_for_2":"Expected chance the batter tries to stretch it to a double", "batter_for_3":"Expected chance the batter tries to stretch it to a triple",
+};
+const TYPES = [["G","Ground ball"],["L","Line drive"],["F","Fly ball"],["P","Popup"]];
+const TYPENAME = {G:"ground ball", L:"line drive", F:"fly ball", P:"popup"};
+const CHIPS = [["Left field line",-40],["Left-center",-16],["Center",0],["Right-center",16],["Right field line",40]];
+const DISTS = [["Infield",130],["Shallow",230],["Medium",300],["Deep",360]];
+
+const st = {base:"1", hit:"single", outs:1, type:"L"};
+const FREEZE = new URLSearchParams(location.search).get("t");   // ?t=2.5 draws the play at that second and stops (for checking frames)
+const $ = id => document.getElementById(id);
+const el = (tag, attrs, parent) => { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); if (parent) parent.appendChild(e); return e; };
+
+// ---------- the form ----------
+function pills(id, items, current, pick) {
+  const root = $(id); root.innerHTML = "";
+  items.forEach(([val, label]) => {
+    const b = document.createElement("button"); b.type = "button"; b.className = "pill"; b.textContent = label;
+    b.setAttribute("aria-pressed", String(current === val)); b.onclick = () => { pick(val); drawForm(); }; root.appendChild(b);
+  });
+}
+function drawForm() {
+  if (!KIND[st.base][st.hit]) st.hit = Object.keys(KIND[st.base])[0];
+  if (st.base === "3" && st.outs === 2) st.outs = 1;
+  pills("bases", Object.entries(BASELABEL), st.base, v => st.base = v);
+  pills("hits", Object.keys(KIND[st.base]).map(h => [h, HITLABEL[h]]), st.hit, v => st.hit = v);
+  pills("types", TYPES, st.type, v => { st.type = v; $("la").value = TYPICAL_ANGLE[v]; });
+  const o = $("outs"); o.innerHTML = "";
+  [0,1,2].forEach(n => { const b = document.createElement("button"); b.type = "button"; b.textContent = n;
+    b.setAttribute("aria-label", n + " out" + (n === 1 ? "" : "s")); b.disabled = st.base === "3" && n === 2;
+    b.setAttribute("aria-pressed", String(st.outs === n)); b.onclick = () => { st.outs = n; drawForm(); }; o.appendChild(b); });
+}
+(function chips() {
+  const c = $("chips");
+  CHIPS.concat(DISTS).forEach(([label, v], i) => { const b = document.createElement("button"); b.type = "button"; b.className = "chip"; b.textContent = label;
+    b.onclick = () => { $(i < CHIPS.length ? "dir" : "dist").value = v; }; c.appendChild(b); });
+})();
+
+// ---------- the odds (same lookup as the calculator) ----------
+const lookup = (kind, input, x, y) => M.estimate(kind, {outs:input.outs, hit:input.type, x, y, ev:input.ev, la:input.la});
+function mulberry32(a) { return () => { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+
+// ---------- run ----------
+let current = null, raf = 0, seedCounter = Math.floor(Math.random() * 1e9);
+$("form").addEventListener("submit", e => { e.preventDefault(); run(); });
+$("again").onclick = () => { if (current) play(current.input, nextSeed()); };
+const nextSeed = () => ++seedCounter;
+
+function readInput() {
+  const dir = parseFloat($("dir").value), dist = parseFloat($("dist").value), ev = parseFloat($("ev").value), la = parseFloat($("la").value), err = $("err");
+  if (isNaN(dir) || isNaN(dist)) { err.textContent = "Enter a direction and a distance."; return null; }
+  if (isNaN(ev) || isNaN(la)) { err.textContent = "Enter an exit velocity and a launch angle."; return null; }
+  if (dir < -45 || dir > 45) { err.textContent = "Direction has to be between −45 (left field line) and +45 (right field line)."; return null; }
+  if (dist < 20 || dist > 400) { err.textContent = "Distance has to be between 20 and 400 feet."; return null; }
+  err.textContent = "";
+  return {base:st.base, hit:st.hit, outs:st.outs, type:st.type, dir, dist, ev, la};
+}
+function run() { const input = readInput(); if (input) play(input, nextSeed()); }
+
+function play(input, seed) {
+  const kind = KIND[input.base][input.hit], a = input.dir * Math.PI / 180;
+  const x = Math.sin(a) * input.dist, y = Math.cos(a) * input.dist;
+  const e = lookup(kind, input, x, y);
+  const take = e.go, safe = e.safe, out = e.out, held = Math.max(0, 100 - take);
+  const u = mulberry32(seed)() * 100;
+  const outcome = u < safe ? "safe" : u < safe + out ? "out" : "held";
+  current = {input, kind, x, y, e, outcome};
+  $("empty").hidden = true; $("out").hidden = false;
+  showResult(kind, input, e);
+  stage(kind, input, x, y, outcome);
+}
+
+function showResult(kind, input, e) {
+  const n = e.n, take = e.go, safe = e.safe, out = e.out, held = Math.max(0, 100 - take), avg = M.average(kind), diff = take - avg;
+  $("q").textContent = QTEXT[kind];
+  $("pct").textContent = Math.round(take) + "%";
+  $("compare").textContent = Math.abs(diff) < 1 ? `About average (${avg.toFixed(0)}% for this play)` : `${Math.abs(diff).toFixed(0)} points ${diff > 0 ? "above" : "below"} the ${avg.toFixed(0)}% average for this play`;
+  $("k-safe").textContent = safe.toFixed(0) + "%"; $("k-out").textContent = out.toFixed(0) + "%"; $("k-held").textContent = held.toFixed(0) + "%";
+  const ns = Math.round(safe), no = Math.round(out), g = $("grid"); g.innerHTML = "";
+  for (let i = 0; i < 100; i++) { const d = document.createElement("span"); d.style.background = i < ns ? "#3fae63" : i < ns + no ? "#d6453d" : "#7d8a80"; g.appendChild(d); }
+  const where = `${input.outs} out${input.outs === 1 ? "" : "s"}, ${TYPENAME[input.type]}`, src = $("src");
+  const m = D.model.kinds[kind].shrink;
+  src.className = "src" + (n >= 10 ? "" : " warn");
+  src.textContent = n === 0
+    ? `No plays look exactly like this, so this is the rate for the ${e.nGroup.toLocaleString()} plays in the same zone and throw distance.`
+    : e.tables.length
+      ? `Averaged from ${e.tables.length} buckets: one with the throw-distance edges moved ${Math.abs(e.tables[0].shift)} ft one way and one ${Math.abs(e.tables[1].shift)} ft the other, so a ball a foot either side of an edge gets nearly the same chance. They hold ${e.tables.map(t => t.n.toLocaleString()).join(" and ")} plays like this (${where}, same zone, exit velocity and hang time), each pulled toward the plays in the same zone and throw distance as if that group had ${m} extra plays.${Math.min(...e.tables.map(t => t.n)) < 10 ? " A bucket is small, so the estimate leans on the larger group." : ""}`
+      : `Based on ${n.toLocaleString()} plays like this (${where}, same zone, throw distance, exit velocity and hang time), pulled toward the ${e.nGroup.toLocaleString()} plays in the same zone and throw distance as if that group had ${m} extra plays.${n < 10 ? " That bucket is small, so the estimate leans on the larger group." : ""}`;
+}
+
+// ---------- the animation ----------
+function drawField(svg) {
+  svg.innerHTML = "";
+  const fairPath = `M0,0 L${-FENCE*S},${-FENCE*S} A${FENCE},${FENCE} 0 0 1 ${FENCE*S},${-FENCE*S} Z`;
+  const defs = el("defs", {}, svg); el("path", {d:fairPath}, el("clipPath", {id:"fair"}, defs));
+  el("rect", {x:-310, y:-430, width:620, height:470, fill:"#10281a"}, svg);
+  const g = el("g", {"clip-path":"url(#fair)"}, svg);
+  el("rect", {x:-310, y:-430, width:620, height:470, fill:"#3f7d3a"}, g);
+  el("circle", {cx:0, cy:0, r:FENCE, fill:"none", stroke:"#8b5a2b", "stroke-width":34, opacity:.8}, g);
+  el("circle", {cx:0, cy:-B, r:96, fill:"#c9945f"}, g);
+  el("path", {d:`M0,-8 L${B-8},${-B} L0,${-2*B+8} L${-B+8},${-B} Z`, fill:"#3f7d3a"}, g);
+  el("circle", {cx:0, cy:-60.5, r:9, fill:"#c9945f"}, g); el("circle", {cx:0, cy:-2, r:14, fill:"#c9945f"}, g);
+  el("path", {d:fairPath, fill:"none", stroke:"#fff", "stroke-width":2.4}, svg);
+  el("path", {d:`M0,0 L${B},${-B} L0,${-2*B} L${-B},${-B} Z`, fill:"none", stroke:"#fff", "stroke-width":1.4, opacity:.85}, svg);
+  Object.values(BASE).forEach(([x, y]) => el("rect", {x:x-5, y:-y-5, width:10, height:10, fill:"#fff", stroke:"#333", "stroke-width":.8, transform:`rotate(45 ${x} ${-y})`}, svg));
+}
+const lerp = (a, b, u) => a + (b - a) * u;
+function routePoints(kind) { return ROUTE[kind].r.map(n => BASE[n]); }
+function cumLengths(pts) { const c = [0]; for (let i = 1; i < pts.length; i++) c.push(c[i-1] + Math.hypot(pts[i][0]-pts[i-1][0], pts[i][1]-pts[i-1][1])); return c; }
+function posAt(pts, cum, d) {
+  d = Math.max(0, Math.min(cum[cum.length - 1], d));
+  for (let i = 1; i < pts.length; i++) if (d <= cum[i]) { const u = (d - cum[i-1]) / (cum[i] - cum[i-1]); return [lerp(pts[i-1][0], pts[i][0], u), lerp(pts[i-1][1], pts[i][1], u)]; }
+  return pts[pts.length - 1];
+}
+
+function stage(kind, input, lx, ly, outcome) {
+  cancelAnimationFrame(raf);
+  const svg = $("field"); drawField(svg);
+  const pts = routePoints(kind), cum = cumLengths(pts), L = cum[cum.length - 1], hold = ROUTE[kind].hold;
+  const speed = 42, tLand = 1.1 + Math.min(input.dist, 400) / 450 * 1.5, tFielded = tLand + 0.35;
+  const tStart = kind === "3rd_on_fly" ? tLand + 0.1 : 0.35, tFull = tStart + L / speed;
+  let finalDist, tThrow, throwTo;
+  if (outcome === "held") { finalDist = cum[hold]; throwTo = pts[hold]; tThrow = tFielded + 0.9; }
+  else if (outcome === "safe") { finalDist = L; throwTo = pts[pts.length - 1]; tThrow = Math.max(tFielded + 0.6, tFull + 0.5); }
+  else {
+    throwTo = pts[pts.length - 1]; tThrow = Math.max(tFielded + 0.6, tFull - 0.45);
+    finalDist = Math.max(cum[cum.length - 2] + 8, Math.min(L - 8, speed * (Math.min(tThrow, tFull - 0.2) - tStart)));
+  }
+  const tRunEnd = tStart + finalDist / speed, total = Math.max(tThrow, tRunEnd) + 1.2;
+  // pieces
+  const path = el("path", {d:pts.map((p, i) => (i ? "L" : "M") + p[0] + "," + -p[1]).join(" "), fill:"none", stroke:"#fff", "stroke-width":2, "stroke-dasharray":"2 7", opacity:.45}, svg);
+  const shadow = el("ellipse", {rx:6, ry:3, fill:"#000", opacity:.3}, svg);
+  const runner = el("g", {}, svg);
+  el("circle", {cx:0, cy:-10, r:9, fill:"#b3272d", stroke:"#fff", "stroke-width":2}, runner); el("path", {d:"M-9,-12 a9,9 0 0 1 18,0 z", fill:"#7f1a1f"}, runner);
+  const ball = el("g", {}, svg), tball = el("g", {opacity:0}, svg);
+  [ball, tball].forEach(b => { el("circle", {r:9, fill:"#fff", stroke:"#333", "stroke-width":1.5}, b); el("path", {d:"M-5.5,-6.5 q4.5,6.5 0,13 M5.5,-6.5 q-4.5,6.5 0,13", fill:"none", stroke:"#c0392b", "stroke-width":1.5}, b); });
+  const tline = el("line", {stroke:"#f2c230", "stroke-width":2, "stroke-dasharray":"6 5", opacity:0}, svg);
+  const label = el("g", {opacity:0}, svg), lrect = el("rect", {rx:13, height:26, fill:"#16301f", stroke:"#f2c230", "stroke-width":2}, label);
+  const ltext = el("text", {"text-anchor":"middle", y:5, fill:"#fff", "font-size":14, "font-weight":800, "font-family":"Avenir Next, system-ui, sans-serif"}, label);
+  const mark = el("text", {"text-anchor":"middle", "font-size":26, "font-weight":900, fill:"#ff4d42", opacity:0, stroke:"#fff", "stroke-width":1.2}, svg); mark.textContent = "✗";
+
+  const hFly = {G:5, L:0.1, F:0.28, P:0.5}[input.type] * input.dist, flyT = tLand;
+  const finalText = outcome === "safe" ? (kind.endsWith("home") || ROUTE[kind].r[ROUTE[kind].r.length - 1] === "home" ? "Scores!" : "Safe at " + NAME[ROUTE[kind].r[ROUTE[kind].r.length - 1]])
+    : outcome === "out" ? "Thrown out at " + NAME[ROUTE[kind].r[ROUTE[kind].r.length - 1]] : "Held at " + NAME[ROUTE[kind].r[hold]];
+  const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  function draw(t) {
+    // ball flight, then it sits where it was fielded
+    const u = Math.min(1, t / flyT), bx = lerp(0, lx, u), by = lerp(0, ly, u), h = (input.type === "G" ? Math.abs(Math.sin(u * 9)) * 5 * (1 - u) : 4 * hFly * u * (1 - u));
+    ball.setAttribute("transform", `translate(${bx} ${-by - h})`); shadow.setAttribute("cx", bx); shadow.setAttribute("cy", -by + 2);
+    // runner
+    const d = Math.max(0, Math.min(finalDist, speed * (t - tStart))), p = posAt(pts, cum, d);
+    runner.setAttribute("transform", `translate(${p[0]} ${-p[1]})`);
+    // throw
+    const tu = (t - tFielded) / Math.max(0.2, tThrow - tFielded);
+    shadow.setAttribute("opacity", t >= tFielded ? 0 : .3);
+    if (tu > 0 && tu < 1) {
+      const tx = lerp(lx, throwTo[0], tu), ty = lerp(ly, throwTo[1], tu), th = 4 * 22 * tu * (1 - tu);
+      tball.setAttribute("opacity", 1); tball.setAttribute("transform", `translate(${tx} ${-ty - th})`); ball.setAttribute("opacity", 0);
+      tline.setAttribute("x1", lx); tline.setAttribute("y1", -ly); tline.setAttribute("x2", throwTo[0]); tline.setAttribute("y2", -throwTo[1]); tline.setAttribute("opacity", .55);
+    } else if (tu >= 1) { tball.setAttribute("opacity", 1); tball.setAttribute("transform", `translate(${throwTo[0] + 16} ${-throwTo[1] - 4})`); ball.setAttribute("opacity", 0); tline.setAttribute("opacity", 0); }
+    else { tball.setAttribute("opacity", 0); ball.setAttribute("opacity", 1); }
+    // result flash
+    if (t >= total - 1.15) {
+      ltext.textContent = finalText; const w = finalText.length * 9 + 24;
+      lrect.setAttribute("x", -w / 2); lrect.setAttribute("y", -13); lrect.setAttribute("width", w);
+      const lp = outcome === "held" ? pts[hold] : pts[pts.length - 1];
+      label.setAttribute("transform", `translate(${Math.max(-250, Math.min(250, lp[0]))} ${-lp[1] - 58})`); label.setAttribute("opacity", 1);
+      if (outcome === "out") { mark.setAttribute("x", p[0]); mark.setAttribute("y", -p[1] - 22); mark.setAttribute("opacity", 1); }
+    }
+  }
+  $("thisrun").textContent = "";
+  const t0 = performance.now();
+  function frame(now) {
+    const t = reduced ? total : (now - t0) / 1000;
+    draw(Math.min(t, total));
+    if (t < total) raf = requestAnimationFrame(frame);
+    else $("thisrun").textContent = (outcome === "safe" ? "🟢 " : outcome === "out" ? "🔴 " : "⚪ ") + finalText;
+  }
+  if (FREEZE !== null) { draw(Math.min(+FREEZE, total)); if (+FREEZE >= total) frame(t0 + total * 1000 + 1); return; }
+  draw(0); raf = requestAnimationFrame(frame);
+}
+
+// ---------- start: defaults, or a link with the play filled in (?base=1&hit=single&outs=1&type=L&dir=15&dist=230&ev=95&la=15&run=1&seed=7) ----------
+(function init() {
+  const q = new URLSearchParams(location.search);
+  if (q.get("base") in KIND) st.base = q.get("base");
+  if (q.get("hit") in KIND[st.base]) st.hit = q.get("hit");
+  if (["0","1","2"].includes(q.get("outs"))) st.outs = +q.get("outs");
+  if (TYPENAME[q.get("type")]) st.type = q.get("type");
+  $("dir").value = q.get("dir") ?? 15; $("dist").value = q.get("dist") ?? 230;
+  $("ev").value = q.get("ev") ?? 95; $("la").value = q.get("la") ?? TYPICAL_ANGLE[st.type];
+  drawForm();
+  if (q.get("run")) { const i = readInput(); if (i) play(i, +(q.get("seed") ?? nextSeed())); }
+})();
+</script>
+</body>
+</html>

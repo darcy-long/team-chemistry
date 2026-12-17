@@ -1,0 +1,8 @@
+
+DOES THE SCORE REPEAT? Correlation of (went - expected) with the next season
+
+  expected percentage from       teams  pairs   runners  pairs
+  nothing (play type rate)        0.54    240      0.48   2143
+  start                           0.49    240      0.64   2143
+
+  runners need 40+ chances in both seasons

@@ -2,7 +2,26 @@ __pycache__/
 .pytest_cache/
 .venv/
 .DS_Store
+*.egg-info/
 data/raw/*.parquet
 data/raw/retrosheet/
 data/raw/register_crosswalk.parquet
 data/raw/sprint_speed/
+data/raw/savant/
+data/processed/shared/plays_statcast/
+data/processed/extra_bases/variants/
+data/processed/extra_bases/without_batter_for_3/
+data/processed/extra_bases/savant_comparison/
+data/processed/extra_bases/arm_strength/
+data/processed/percentage_version/**/opportunities_bucketed.csv
+data/processed/percentage_version/**/scores_by_play.csv
+
+# Personal reference copies of earlier versions (kept on this computer only)
+old_archive/
+
+# new-season tests, kept apart from the standard data
+data/holdout_*/
+
+# personal images/charts (kept locally only)
+percentage-version/figures/
+percentage-version/images/

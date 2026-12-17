@@ -1,0 +1,53 @@
+version,sample,score,model,coef,se,t,r2_within,r2_without_score
+bases (default),all seasons,total,win% ~ score (per SD),0.006491270872418884,0.004737814778341301,1.370098067592981,0.006453475613489634,
+bases (default),all seasons,total,win% ~ run_diff + score (score per SD),0.0014362098241920641,0.0015317621211527511,0.9376193629277256,0.8969602382256078,0.8966457057500716
+bases (default),all seasons,per_chance,win% ~ score (per SD),0.006257422132257788,0.004738903319595969,1.320436757251947,0.005996876665132267,
+bases (default),all seasons,per_chance,win% ~ run_diff + score (score per SD),0.0013088606909354807,0.0015320167142891213,0.8543383885617799,0.8969069800042659,0.8966457057500716
+bases (default),all seasons (consecutive pairs only),total,year-to-year correlation of the team score,0.4701284928160393,,,,
+bases (default),all seasons (consecutive pairs only),per_chance,year-to-year correlation of the team score,0.46971797283853534,,,,
+"bases, smooth odds",all seasons,total,win% ~ score (per SD),0.006493159666010638,0.004737805822592538,1.3704993216580512,0.006457231752158621,
+"bases, smooth odds",all seasons,total,win% ~ run_diff + score (score per SD),0.0014803604060038477,0.0015315601309073752,0.9665702156446224,0.8969798979466904,0.8966457057500716
+"bases, smooth odds",all seasons,per_chance,win% ~ score (per SD),0.006263579393508715,0.0047388751732350565,1.3217439085302598,0.006008684244095397,
+"bases, smooth odds",all seasons,per_chance,win% ~ run_diff + score (score per SD),0.0012966559298580628,0.0015320767453642704,0.8463387580168295,0.8969021220907334,0.8966457057500716
+"bases, smooth odds",all seasons (consecutive pairs only),total,year-to-year correlation of the team score,0.49779373447953257,,,,
+"bases, smooth odds",all seasons (consecutive pairs only),per_chance,year-to-year correlation of the team score,0.4950325821703523,,,,
+runs,all seasons,total,win% ~ score (per SD),0.009404158436982363,0.0047208765849918975,1.9920364931544812,0.013544846378795716,
+runs,all seasons,total,win% ~ run_diff + score (score per SD),0.0016012395942908175,0.001535899773722907,1.0425417215926347,0.897034291626851,0.8966457057500716
+runs,all seasons,per_chance,win% ~ score (per SD),0.00772654639503266,0.004731396994404503,1.6330370087672443,0.00914334364329561,
+runs,all seasons,per_chance,win% ~ run_diff + score (score per SD),0.0010932600146974635,0.0015351865166700436,0.7121349769725974,0.8968273813486491,0.8966457057500716
+runs,all seasons,total,wins ~ runs of score (wins per run),0.22605457571855653,0.1062459644139016,2.127653289850308,0.015422465165487509,
+runs,all seasons,total,runs scored ~ runs of score,0.652942124499164,0.5885541103546483,1.1094003304228341,0.004240656829694767,
+runs,all seasons (consecutive pairs only),total,year-to-year correlation of the team score,0.4412435597981925,,,,
+runs,all seasons (consecutive pairs only),per_chance,year-to-year correlation of the team score,0.29412688414658583,,,,
+"runs, smooth odds",all seasons,total,win% ~ score (per SD),0.009222025631074505,0.004722119680245042,1.952941953092547,0.013025273733697884,
+"runs, smooth odds",all seasons,total,win% ~ run_diff + score (score per SD),0.0017302172720842714,0.0015347795450482058,1.1273392831345868,0.8970997864774546,0.8966457057500716
+"runs, smooth odds",all seasons,per_chance,win% ~ score (per SD),0.007748534228510533,0.004731272570495335,1.637727294941984,0.009195457062522228,
+"runs, smooth odds",all seasons,per_chance,win% ~ run_diff + score (score per SD),0.0009853022900408927,0.0015356700050463933,0.6416106890172191,0.8967932284615668,0.8966457057500716
+"runs, smooth odds",all seasons,total,wins ~ runs of score (wins per run),0.2378195382489249,0.11160772661936828,2.130851917269086,0.015468153222246261,
+"runs, smooth odds",all seasons,total,runs scored ~ runs of score,0.6648243164103183,0.6183498592057608,1.0751588385000226,0.0039839488459842975,
+"runs, smooth odds",all seasons (consecutive pairs only),total,year-to-year correlation of the team score,0.4273879563484247,,,,
+"runs, smooth odds",all seasons (consecutive pairs only),per_chance,year-to-year correlation of the team score,0.3419721116902193,,,,
+"runs, flat values",all seasons,total,win% ~ score (per SD),0.010161109438724314,0.004715445920806115,2.154856530935944,0.015813079958415854,
+"runs, flat values",all seasons,total,win% ~ run_diff + score (score per SD),0.0018626760392321477,0.00153595317533028,1.2127166824806437,0.8971708065085346,0.8966457057500716
+"runs, flat values",all seasons,per_chance,win% ~ score (per SD),0.011064249457226684,0.004708407361568885,2.349892141350313,0.018749000773451097,
+"runs, flat values",all seasons,per_chance,win% ~ run_diff + score (score per SD),0.0018548123182994419,0.0015381364340637325,1.205882831472275,0.8971649347780745,0.8966457057500716
+"runs, flat values",all seasons,total,wins ~ runs of score (wins per run),0.2565496340730811,0.11698209589212802,2.1930675127384593,0.016369601312780202,
+"runs, flat values",all seasons,total,runs scored ~ runs of score,0.6790812796876918,0.6484892311802314,1.0471743354192387,0.0037800311575733048,
+"runs, flat values",all seasons (consecutive pairs only),total,year-to-year correlation of the team score,0.49519500555124785,,,,
+"runs, flat values",all seasons (consecutive pairs only),per_chance,year-to-year correlation of the team score,0.3338994434640806,,,,
+"runs, flat values, smooth odds",all seasons,total,win% ~ score (per SD),0.00913117893159167,0.0047227305211923025,1.9334533043156588,0.01276991232343283,
+"runs, flat values, smooth odds",all seasons,total,win% ~ run_diff + score (score per SD),0.002065576723063522,0.001532514086523518,1.3478353910268113,0.8972935623535381,0.8966457057500716
+"runs, flat values, smooth odds",all seasons,per_chance,win% ~ score (per SD),0.01026507559632159,0.004714666692835226,2.177264325370274,0.016138327081979043,
+"runs, flat values, smooth odds",all seasons,per_chance,win% ~ run_diff + score (score per SD),0.0016086107628205597,0.0015377587761954252,1.046074838083792,0.8970369198957616,0.8966457057500716
+"runs, flat values, smooth odds",all seasons,total,wins ~ runs of score (wins per run),0.2605121458071533,0.12672719684506734,2.0556924819038427,0.014411660053675779,
+"runs, flat values, smooth odds",all seasons,total,runs scored ~ runs of score,0.721454739128881,0.7018613163738084,1.027916373645299,0.003642778779160416,
+"runs, flat values, smooth odds",all seasons (consecutive pairs only),total,year-to-year correlation of the team score,0.4717261333380284,,,,
+"runs, flat values, smooth odds",all seasons (consecutive pairs only),per_chance,year-to-year correlation of the team score,0.36562067706814105,,,,
+"runs, flat values, smooth odds, own speed",all seasons,total,win% ~ score (per SD),0.006636957386012378,0.004737116302214294,1.401054346694007,0.006746402798864182,
+"runs, flat values, smooth odds, own speed",all seasons,total,win% ~ run_diff + score (score per SD),0.002871703333961296,0.0015232314957362028,1.8852704542938528,0.8979056649439145,0.8966457057500716
+"runs, flat values, smooth odds, own speed",all seasons,per_chance,win% ~ score (per SD),0.009566767969122243,0.004719745914482515,2.026966735596225,0.014017310407316352,
+"runs, flat values, smooth odds, own speed",all seasons,per_chance,win% ~ run_diff + score (score per SD),0.002378739697886437,0.001531175816133581,1.5535379234848847,0.8975046312044127,0.8966457057500716
+"runs, flat values, smooth odds, own speed",all seasons,total,wins ~ runs of score (wins per run),0.19899326642712278,0.13779602508898434,1.4441147072175644,0.007164450039484627,
+"runs, flat values, smooth odds, own speed",all seasons,total,runs scored ~ runs of score,0.20547788923992608,0.7616668842628291,0.2697739569428643,0.00025176354671396783,
+"runs, flat values, smooth odds, own speed",all seasons (consecutive pairs only),total,year-to-year correlation of the team score,0.4314603064806728,,,,
+"runs, flat values, smooth odds, own speed",all seasons (consecutive pairs only),per_chance,year-to-year correlation of the team score,0.31536082866230347,,,,

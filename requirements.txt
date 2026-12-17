@@ -7,3 +7,4 @@ requests>=2.28
 scipy>=1.14          # 1.13 and older break against NumPy 2 (numpy.core.multiarray failed to import)
 scikit-learn>=1.5    # smooth_model.py (--odds smooth)
 plotly>=5.0          # explore_vs_savant.py (its HTML report embeds plotly.min.js)
+matplotlib>=3.7      # percentage-version/figures/*.py slide and paper charts

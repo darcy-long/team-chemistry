@@ -1,0 +1,106 @@
+version,sample,score,outcome,n,r,p
+bases (default),all seasons,total,win_pct,300,0.09210604365376744,0.11031376538167148
+bases (default),all seasons,total,run_diff,300,0.07750834294950859,0.17958344763234058
+bases (default),all seasons,total,R,300,0.027204748430236445,0.6384974478453957
+bases (default),all seasons,total,RA,300,-0.08891740466292111,0.12330303256673703
+bases (default),all seasons,total,win_outperformance,300,0.04227392646566144,0.4651371237294146
+bases (default),all seasons,per_chance,win_pct,300,0.08835428329309038,0.12571506946002908
+bases (default),all seasons,per_chance,run_diff,300,0.0751427489811174,0.19331229366236347
+bases (default),all seasons,per_chance,R,300,0.026534650199697963,0.6467940874843854
+bases (default),all seasons,per_chance,RA,300,-0.08668008182502694,0.1331014014487466
+bases (default),all seasons,per_chance,win_outperformance,300,0.03960558383941517,0.4938266338059307
+bases (default),all seasons,"total, season and team adjusted",win_pct,300,0.2288002185103417,4.963663354606851e-05
+bases (default),all seasons,"total, season and team adjusted",run_diff,300,0.2091722577079189,0.00022201076201500136
+bases (default),all seasons,"total, season and team adjusted",R,300,0.1481185061648603,0.00972547288193315
+bases (default),all seasons,"total, season and team adjusted",RA,300,-0.19844635212848785,0.0004736548835013732
+bases (default),all seasons,"total, season and team adjusted",win_outperformance,300,0.06821743033932345,0.23785502897898403
+"bases, smooth odds",all seasons,total,win_pct,300,0.09464239416536255,0.1007667806578536
+"bases, smooth odds",all seasons,total,run_diff,300,0.07914745921922163,0.17050072571255814
+"bases, smooth odds",all seasons,total,R,300,0.025087844920293517,0.6648551635613784
+"bases, smooth odds",all seasons,total,RA,300,-0.09500944745866828,0.09944086825254894
+"bases, smooth odds",all seasons,total,win_outperformance,300,0.03453443513489727,0.5508328413094672
+"bases, smooth odds",all seasons,per_chance,win_pct,300,0.09105520624768122,0.11447063619554565
+"bases, smooth odds",all seasons,per_chance,run_diff,300,0.07763609771237727,0.17886298493798103
+"bases, smooth odds",all seasons,per_chance,R,300,0.025177489169384268,0.6637303454112535
+"bases, smooth odds",all seasons,per_chance,RA,300,-0.09349128668196335,0.10501555808206486
+"bases, smooth odds",all seasons,per_chance,win_outperformance,300,0.029926921439990133,0.605260687523455
+"bases, smooth odds",all seasons,"total, season and team adjusted",win_pct,300,0.2518297926197672,7.054835650111002e-06
+"bases, smooth odds",all seasons,"total, season and team adjusted",run_diff,300,0.23225233806022488,3.75579205735832e-05
+"bases, smooth odds",all seasons,"total, season and team adjusted",R,300,0.15431034786678804,0.007015610050806531
+"bases, smooth odds",all seasons,"total, season and team adjusted",RA,300,-0.22935358593025765,4.748181075320268e-05
+"bases, smooth odds",all seasons,"total, season and team adjusted",win_outperformance,300,0.06208163794816332,0.282927371340159
+runs,all seasons,total,win_pct,300,0.12782300465420085,0.0260935010698069
+runs,all seasons,total,run_diff,300,0.11205560463833435,0.051577944241192775
+runs,all seasons,total,R,300,0.0592626807845406,0.3054416568792955
+runs,all seasons,total,RA,300,-0.11625896229564031,0.043316737698142704
+runs,all seasons,total,win_outperformance,300,0.050715180110771245,0.3806996987342348
+runs,all seasons,per_chance,win_pct,300,0.0957616430369337,0.09676677855554461
+runs,all seasons,per_chance,run_diff,300,0.08936415912660273,0.12141500940154959
+runs,all seasons,per_chance,R,300,0.053755408864748604,0.35273058550020675
+runs,all seasons,per_chance,RA,300,-0.09125764008748376,0.11366050457441323
+runs,all seasons,per_chance,win_outperformance,300,0.03857505581495282,0.5051524522039141
+runs,all seasons,"total, season and team adjusted",win_pct,300,0.20097194747890584,0.0003977496429892202
+runs,all seasons,"total, season and team adjusted",run_diff,300,0.18023444317270096,0.0015608299035474449
+runs,all seasons,"total, season and team adjusted",R,300,0.1412086471735165,0.013804455665176185
+runs,all seasons,"total, season and team adjusted",RA,300,-0.15893729477785612,0.005452518808249929
+runs,all seasons,"total, season and team adjusted",win_outperformance,300,0.07587532527761211,0.1889815602287963
+"runs, smooth odds",all seasons,total,win_pct,300,0.1273426176228468,0.026669736305741765
+"runs, smooth odds",all seasons,total,run_diff,300,0.11012975591748736,0.05577759198577259
+"runs, smooth odds",all seasons,total,R,300,0.06195887374457027,0.2838840412461223
+"runs, smooth odds",all seasons,total,RA,300,-0.11215209428928329,0.051374619150671874
+"runs, smooth odds",all seasons,total,win_outperformance,300,0.05095457849596179,0.37844961119598963
+"runs, smooth odds",all seasons,per_chance,win_pct,300,0.10050801191070527,0.08118214322442041
+"runs, smooth odds",all seasons,per_chance,run_diff,300,0.09491758416892175,0.09977140750295832
+"runs, smooth odds",all seasons,per_chance,R,300,0.05050277925459067,0.3827028330354507
+"runs, smooth odds",all seasons,per_chance,RA,300,-0.10362294029425669,0.0720992021252691
+"runs, smooth odds",all seasons,per_chance,win_outperformance,300,0.02458576704243734,0.6711687790471124
+"runs, smooth odds",all seasons,"total, season and team adjusted",win_pct,300,0.22868916114990756,5.0080010682851395e-05
+"runs, smooth odds",all seasons,"total, season and team adjusted",run_diff,300,0.20787547253702718,0.00024385645668134615
+"runs, smooth odds",all seasons,"total, season and team adjusted",R,300,0.15189964367295886,0.007978464672712793
+"runs, smooth odds",all seasons,"total, season and team adjusted",RA,300,-0.19304480708823502,0.0006828955291398042
+"runs, smooth odds",all seasons,"total, season and team adjusted",win_outperformance,300,0.07528072554045996,0.1924911569562029
+"runs, flat values",all seasons,total,win_pct,300,0.14234576847767694,0.013044621333291317
+"runs, flat values",all seasons,total,run_diff,300,0.12189816929217868,0.033997691861869406
+"runs, flat values",all seasons,total,R,300,0.05752769010473163,0.3198679574398242
+"runs, flat values",all seasons,total,RA,300,-0.12982322036288158,0.02380734085424674
+"runs, flat values",all seasons,total,win_outperformance,300,0.05667507097826165,0.32711647997441196
+"runs, flat values",all seasons,per_chance,win_pct,300,0.14063482676677005,0.014202374035767518
+"runs, flat values",all seasons,per_chance,run_diff,300,0.12335103668098271,0.03189245342011926
+"runs, flat values",all seasons,per_chance,R,300,0.07173371589606216,0.21441581967255718
+"runs, flat values",all seasons,per_chance,RA,300,-0.12592421585803298,0.02843504399205532
+"runs, flat values",all seasons,per_chance,win_outperformance,300,0.06453449822988895,0.26426581945862804
+"runs, flat values",all seasons,"total, season and team adjusted",win_pct,300,0.20161337308972305,0.0003803523965328903
+"runs, flat values",all seasons,"total, season and team adjusted",run_diff,300,0.17832336467843743,0.001757117389354912
+"runs, flat values",all seasons,"total, season and team adjusted",R,300,0.13736721260050502,0.016664812292610076
+"runs, flat values",all seasons,"total, season and team adjusted",RA,300,-0.1593327391160526,0.005334605646089008
+"runs, flat values",all seasons,"total, season and team adjusted",win_outperformance,300,0.07894325775163073,0.1716133024215687
+"runs, flat values, smooth odds",all seasons,total,win_pct,300,0.128831687762658,0.02491816133183855
+"runs, flat values, smooth odds",all seasons,total,run_diff,300,0.1059078009451561,0.06597515475641602
+"runs, flat values, smooth odds",all seasons,total,R,300,0.05530227869963448,0.339007291986801
+"runs, flat values, smooth odds",all seasons,total,RA,300,-0.1086738296228944,0.05913638154256029
+"runs, flat values, smooth odds",all seasons,total,win_outperformance,300,0.061241592430536874,0.2895169407785718
+"runs, flat values, smooth odds",all seasons,per_chance,win_pct,300,0.13281833722361777,0.020706433111976175
+"runs, flat values, smooth odds",all seasons,per_chance,run_diff,300,0.1179822368320815,0.04026557625453808
+"runs, flat values, smooth odds",all seasons,per_chance,R,300,0.06277013513863726,0.27760219544738307
+"runs, flat values, smooth odds",all seasons,per_chance,RA,300,-0.12728502031475364,0.026739550704232506
+"runs, flat values, smooth odds",all seasons,per_chance,win_outperformance,300,0.04684136478210721,0.4182299730392338
+"runs, flat values, smooth odds",all seasons,"total, season and team adjusted",win_pct,300,0.24365187118110268,1.4458383511328776e-05
+"runs, flat values, smooth odds",all seasons,"total, season and team adjusted",run_diff,300,0.21843985888305895,0.00011146536003892038
+"runs, flat values, smooth odds",all seasons,"total, season and team adjusted",R,300,0.16268434357166145,0.004423259724718465
+"runs, flat values, smooth odds",all seasons,"total, season and team adjusted",RA,300,-0.20013491536964625,0.00042156010812610667
+"runs, flat values, smooth odds",all seasons,"total, season and team adjusted",win_outperformance,300,0.08394639393020221,0.14587073589170152
+"runs, flat values, smooth odds, own speed",all seasons,total,win_pct,300,0.0998465296198937,0.08322465039645222
+"runs, flat values, smooth odds, own speed",all seasons,total,run_diff,300,0.06617428765796121,0.25226933064533963
+"runs, flat values, smooth odds, own speed",all seasons,total,R,300,0.018560133775138567,0.7486251171360434
+"runs, flat values, smooth odds, own speed",all seasons,total,RA,300,-0.07448627270621655,0.1972540674787977
+"runs, flat values, smooth odds, own speed",all seasons,total,win_outperformance,300,0.09861496721181877,0.08713710110968997
+"runs, flat values, smooth odds, own speed",all seasons,per_chance,win_pct,300,0.12666303801156212,0.02750347133715536
+"runs, flat values, smooth odds, own speed",all seasons,per_chance,run_diff,300,0.10337883158503597,0.0727798802979982
+"runs, flat values, smooth odds, own speed",all seasons,per_chance,R,300,0.04623599237529099,0.42428375177357225
+"runs, flat values, smooth odds, own speed",all seasons,per_chance,RA,300,-0.11457017998678892,0.046492134804027696
+"runs, flat values, smooth odds, own speed",all seasons,per_chance,win_outperformance,300,0.07572257254897434,0.18987868550566622
+"runs, flat values, smooth odds, own speed",all seasons,"total, season and team adjusted",win_pct,300,0.14941671326490216,0.009090922421414183
+"runs, flat values, smooth odds, own speed",all seasons,"total, season and team adjusted",run_diff,300,0.10422912529052272,0.0704312092439685
+"runs, flat values, smooth odds, own speed",all seasons,"total, season and team adjusted",R,300,0.05525326094362656,0.3394368873923972
+"runs, flat values, smooth odds, own speed",all seasons,"total, season and team adjusted",RA,300,-0.11535251581701177,0.04499778829565626
+"runs, flat values, smooth odds, own speed",all seasons,"total, season and team adjusted",win_outperformance,300,0.12702432534967348,0.027057499783495587
