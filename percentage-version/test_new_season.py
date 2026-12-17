@@ -19,10 +19,12 @@ sys.path.insert(0, str(ROOT / "percentage-version"))
 
 from bucket_model import validate  # noqa: E402
 from bucket_model.data import add_derived, load_plays  # noqa: E402
+from bucket_model.final import SPEED_GROUPS  # noqa: E402
 from bucket_model.model import OUTCOME, predict_kind, train_kind  # noqa: E402
 from bucket_model.recipes import ORIGINAL, STARTS, Recipe  # noqa: E402
 from data_processing import build_opportunities as bo, game_crosswalk as gc, play_pitch_join as ppj  # noqa: E402
-from data_processing import player_crosswalk, pull_retrosheet, pull_statcast  # noqa: E402
+from data_processing import player_crosswalk, pull_retrosheet, pull_sprint_speed, pull_statcast  # noqa: E402
+from data_processing.baserunning_utils import add_sprint_speed_decile  # noqa: E402
 from data_processing.seasons import SEASONS  # noqa: E402
 
 
@@ -57,6 +59,24 @@ def predict(train, test, recipes, outcome=OUTCOME):
         own = test[test["opportunity_type"] == kind]
         p[own.index] = predict_kind(train_kind(train[train["opportunity_type"] == kind], recipe, outcome), own)
     return p
+
+
+def speed_report(year, hold, train, scored, min_chances=75):
+    """How much a runner's score goes with his sprint speed, with and without speed in the buckets. Speed buckets are fitted
+    on the standard seasons only; scored already carries every column the recipes use."""
+    standard_dir = pull_sprint_speed.CACHE_DIR
+    fitted = add_sprint_speed_decile(train)
+    pull_sprint_speed.CACHE_DIR = hold / "sprint_speed"
+    new = add_sprint_speed_decile(scored).reset_index(drop=True)
+    pull_sprint_speed.CACHE_DIR = standard_dir
+    speed = {kind: recipe.add("sprint_speed", SPEED_GROUPS) for kind, recipe in STARTS.items()}
+    new["score_speed"] = new[OUTCOME] - predict(fitted, new, speed)
+    r = new.groupby("runner_id").agg(chances=("score", "size"), main=("score", "mean"), adjusted=("score_speed", "mean"),
+                                     speed=("sprint_speed", "first"))
+    r = r[r["chances"] >= min_chances]
+    print(f"\nRunner score vs sprint speed in {year} ({len(r)} runners with {min_chances}+ chances)")
+    print(f"   standard model        r = {r['main'].corr(r['speed']):.2f}")
+    print(f"   speed-adjusted model  r = {r['adjusted'].corr(r['speed']):.2f}")
 
 
 def main():
@@ -114,6 +134,7 @@ def main():
         prev = prev[(prev["season"] == max(SEASONS)) & (prev["chances"] >= need)]
         m = g[g["chances"] >= need].merge(prev, on=unit, suffixes=("", "_before"))
         print(f"   {unit:<10} r = {m['score_per_chance'].corr(m['score_per_chance_before']):.2f}  ({len(m)} in both seasons)")
+    speed_report(year, hold, train, scored)
     teams = scored.groupby("team")["score"].mean().mul(100).sort_values(ascending=False)
     print("\nteam score per 100, top 5:\n" + teams.head().round(2).to_string() + "\nbottom 5:\n" + teams.tail().round(2).to_string())
 

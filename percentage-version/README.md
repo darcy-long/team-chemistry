@@ -24,6 +24,7 @@ From the repo root, with the project environment set up (`TRANSFER.md`, section 
 | `run_model.py train --seasons 2015-2024 --model FILE` | fit the recipes on those seasons and save them |
 | `run_model.py predict --seasons 2025 --model FILE --out preds.csv` | predict seasons already in the standard data with a saved model (only a fair test on seasons it was not fitted on) |
 | `test_new_season.py 2026` | score a newer season with recipes fitted on the standard seasons; nothing is combined |
+| `correlations.py` | prints how team offense and defense scores go with winning (r), over 2015-2025 |
 | `run_model.py recipes --write` | refresh the recipe lists in `RECIPES.md` from the code |
 | `.venv/bin/python -m pytest` | unit tests |
 | `test_zones.py`, `test_model_js.py` | check that the pages' zone rules and percentages match the Python (need `node`) |
