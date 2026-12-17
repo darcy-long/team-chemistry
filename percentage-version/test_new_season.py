@@ -99,13 +99,21 @@ def main():
     scored[cols].to_csv(out / "scores_by_play.csv", index=False)
     past = ROOT / "data/processed/percentage_version/scores"
     print(f"\nDo {max(SEASONS)} scores carry over to {year}? correlation of score per chance")
+    player_crosswalk.NAMES_CACHE_PATH = hold / "register_names.parquet"      # current names, so new players have one
+    names = player_crosswalk.get_names().set_index("key_retro")["name"]
     for unit, name, need in (("team", "team_seasons.csv", 1), ("runner_id", "runner_seasons.csv", 40)):
-        g = scored.groupby(unit)["score"].agg(["size", "mean"]).reset_index()
+        # the same columns as the standard files (bucket_model/final.py); runners also get their name
+        g = scored.groupby([unit, "season"]).agg(chances=(OUTCOME, "size"), went=(OUTCOME, "sum"), expected=("expected", "sum"),
+                                                 score=("score", "sum")).reset_index()
+        g["score_per_chance"] = g["score"] / g["chances"]
+        g[["expected", "score", "score_per_chance"]] = g[["expected", "score", "score_per_chance"]].round(4)
+        if unit == "runner_id":
+            g.insert(1, "name", g[unit].map(names))
         g.to_csv(out / name, index=False)
         prev = pd.read_csv(past / name)
         prev = prev[(prev["season"] == max(SEASONS)) & (prev["chances"] >= need)]
-        j = g[g["size"] >= need].merge(prev, on=unit)
-        print(f"   {unit:<10} r = {j['mean'].corr(j['score_per_chance']):.2f}  ({len(j)} in both seasons)")
+        m = g[g["chances"] >= need].merge(prev, on=unit, suffixes=("", "_before"))
+        print(f"   {unit:<10} r = {m['score_per_chance'].corr(m['score_per_chance_before']):.2f}  ({len(m)} in both seasons)")
     teams = scored.groupby("team")["score"].mean().mul(100).sort_values(ascending=False)
     print("\nteam score per 100, top 5:\n" + teams.head().round(2).to_string() + "\nbottom 5:\n" + teams.tail().round(2).to_string())
 
