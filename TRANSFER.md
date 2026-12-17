@@ -1,14 +1,14 @@
-# TRANSFER.md: Extra Bases Taken
+# TRANSFER.md: Extra Base Attempts Above Expected
 
 Handoff notes for whoever picks up this project next (and for an AI assistant helping them).
-Scope: the **Extra Bases Taken** stat. The earlier Hustle Index / team chemistry work and smooth model are archived in `src/archive/` (see Sections 1–2).
+Scope: the **Extra Base Attempts Above Expected** stat. The earlier Hustle Index / team chemistry work and smooth model are archived in `src/archive/` (see Sections 1–2).
 
 
 ## 1. What this project does and why
 
-**The stat.** **Extra Bases Taken** is a standalone baserunning statistic. Given a ball in play with a runner who could take an extra base (six play types, e.g. runner on 1st on a single), the model gives the chance a typical runner *goes* for it. A play's score is `went (0 or 1) − that chance`. Being thrown out counts as going, because the stat measures aggressiveness, not success. Team and runner scores are averages of these play scores per season.
+**The stat.** **Extra Base Attempts Above Expected** is a standalone baserunning statistic. Given a ball in play with a runner who could take an extra base (six play types, e.g. runner on 1st on a single), the model gives the chance a typical runner *goes* for it. A play's score is `went (0 or 1) − that chance`. Being thrown out counts as going, because the stat measures aggressiveness, not success. Team and runner scores are averages of these play scores per season.
 
-**How this pivoted from team chemistry (why the repo is named `team-chemistry`).** The project originally began as an attempt to measure *team chemistry* via a composite "Hustle Index" of discretionary, selfless plays (taking extra bases, playing hard in blowouts) to test whether chemistry predicts a team outperforming its expected win-loss record. On October 29, after talking with Dr. Dahbura, the project pivoted to building Extra Bases Taken as its own baserunning stat instead, for two main reasons:
+**How this pivoted from team chemistry (why the repo is named `team-chemistry`).** The project originally began as an attempt to measure *team chemistry* via a composite "Hustle Index" of discretionary, selfless plays (taking extra bases, playing hard in blowouts) to test whether chemistry predicts a team outperforming its expected win-loss record. On October 29, after talking with Dr. Dahbura, the project pivoted to building Extra Base Attempts Above Expected as its own baserunning stat instead, for two main reasons:
 1. **Confounding with team philosophy:** Team-level extra-base scores heavily reflect an organization's baserunning philosophy and coaching style rather than season-to-season player effort or chemistry (for example, Houston is below average in 7 of 10 seasons and Colorado is above average in 8 of 10, with a team year-to-year correlation of 0.47—which looks like organizational style, not clubhouse chemistry).
 2. **Missing fine-grained hustle data for other indicators:** Other hustle/chemistry indicator ideas lacked the precise tracking data needed to measure effort cleanly—for example, play-by-play **time to first base on every play** (including routine groundouts) to distinguish players who genuinely hustle out of the box from players being lazy, rather than only having season-level sprint speed averages or outcome-based play-by-play.
 

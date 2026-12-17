@@ -1,4 +1,4 @@
-"""Minimal defensive flip of Extra Bases Taken, at team level. Run from the repo root:
+"""Minimal defensive flip of Extra Base Attempts Above Expected, at team level. Run from the repo root:
     .venv/bin/python percentage-version/experiments/defense/team_defense_scores.py
 
 Same plays and same expected chances as the runner stat; each play is credited to the FIELDING team (the other team in the

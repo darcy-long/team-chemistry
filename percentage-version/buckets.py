@@ -1,5 +1,5 @@
 """
-Geometry and bucket definitions for the percentage version of Extra Bases Taken.
+Geometry and bucket definitions for the percentage version of Extra Base Attempts Above Expected.
 
 What goes in a bucket for each play type is in src/bucket_model/recipes.py (STARTS): outs, hit type, zone, throw distance,
 exit velocity and hang time, with small buckets pulled toward the same zone and throw distance. The explanation of each is
@@ -25,7 +25,6 @@ The spray edges and the infield depth are where Retrosheet's own fielder codes s
 to them puts the lines at about -24, -9, +9, +25 degrees, rounded here to -27, -9, +9, +27 so the five sectors are equal 18
 degree wedges). Plays fielded at 160-200 ft go like outfield plays, so the infield line is 160 ft, where the infield dirt ends.
 The standard outfielder spots are assumptions (no fielder tracking in our data): shifts, depth and handedness are ignored.
-The original definitions, from before the recipes were tuned, are kept in experiments/legacy/buckets_original.py.
 """
 
 import json

@@ -1,9 +1,9 @@
 ---
 name: extra-bases-taken
-description: Work on the Extra Bases Taken baserunning stat in this repo. Use when running the pipeline or model, changing or experimenting with a play-type recipe, rebuilding the HTML site, reading runner, team or outfielder scores, or explaining how the stat is built. Not for the archived Hustle Index, DEG or smooth-model code unless the user asks for it.
+description: Work on the Extra Base Attempts Above Expected baserunning stat in this repo. Use when running the pipeline or model, changing or experimenting with a play-type recipe, rebuilding the HTML site, reading runner, team or outfielder scores, or explaining how the stat is built. Not for the archived Hustle Index, DEG or smooth-model code unless the user asks for it.
 ---
 
-# Extra Bases Taken
+# Extra Base Attempts Above Expected
 
 The stat: the chance a typical runner goes for the extra base given the ball that was hit. A play's score is `went (0/1) - chance`. Being thrown out counts as going, so it measures aggressiveness, not success.
 
@@ -36,11 +36,11 @@ Experiments are separate from the final model. Run `setup_data.py` once first.
 | `reliability` | whether scores repeat the next season |
 | `final` | final recipes on 2025 |
 
-5. Judge on more than log loss: Brier score, calibration gap, the seasons better, and whether rankings change. Tiny differences (about 0.0002) mean nothing.
+5. Judge on more than log loss: Brier score, calibration gap, the seasons better, and whether rankings change.
 6. Report the numbers and let the user choose. Do not adopt a recipe on your own.
 7. Log the result, adopted or not, in `DECISIONS.md`.
 
-What may go in a recipe: only things known without knowing the runner's choice. Nothing about the runner's identity or the fielder's arm. Sprint speed is left out of the standard stat; `run_model.py scores --speed adjust` is the option that adds it.
+
 
 ## Adopting a change
 Only when the user decides to:
@@ -55,13 +55,12 @@ Exploratory, not a finished stat: see `percentage-version/experiments/defense/RE
 
 ## Checks
 - `.venv/bin/python -m pytest`
-- `percentage-version/test_zones.py` and `percentage-version/test_model_js.py` (need `node`; page numbers must match Python)
+- `percentage-version/test_zones.py` and `percentage-version/test_model_js.py`
 
 ## Rules
 - Report only out-of-sample scores.
 - 2025 has been seen before, so it is not an untouched test. Do not describe it as one. 2026 was the first untouched test.
 - Standard seasons are set only in `src/data_processing/seasons.py`. Test a newer season with `percentage-version/test_new_season.py <year>` (meant to be run once per untouched season: ask the user first); do not add it to that list unless the user decides to fold it in.
-- Leave 95% ranges out of write-ups.
 - When giving results, state the limits: recipes and shrinkage were chosen on these seasons, location includes some outfielder play, hang time ignores air drag.
 - Do not modify `src/archive/` or Hustle Index / DEG code unless asked.
 - Do not commit raw or large data (see `.gitignore`).

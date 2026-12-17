@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "extra-bases-taken"
 version = "0.1.0"
-description = "Extra Bases Taken: a baserunning stat"
+description = "Extra Base Attempts Above Expected: a baserunning stat"
 readme = "README.md"
 requires-python = ">=3.10"
 dependencies = [

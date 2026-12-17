@@ -1,4 +1,4 @@
-# Extra Bases Taken: main decisions
+# Extra Base Attempts Above Expected: main decisions
 
 The baseball reasons for each play type are in [`../RECIPES.md`](../RECIPES.md). Log loss is the main score (lower is better).
 
@@ -63,13 +63,12 @@ rechecked and kept.
 - Launch angle: mixed alone, and hurt most plays.
 - Hand-picked throw and exit velocity cut points: no real gain over simple ones.
 - Moving the throw cuts to fix hard edges: mostly ties.
-- Sprint speed in the buckets: log loss improves (0.3479 to 0.3452), but the score then repeats less for runners (0.64 to
-  0.44). It is only an option (`--speed adjust`).
+
 
 ## 6. Limits
 
-- Recipes and smoothing were chosen on these seasons, so their scores are a little flattering.
-- 2025 was looked at more than once, so it is not a clean test.
+- Recipes and smoothing were tuned on 2015-2024, so scores on those seasons may be slightly optimistic. 2025 was left out
+  of the tuning. The clean test is 2026 (section 7).
 - Location is where the ball was fielded, so it includes some of the fielder's play. Hang time ignores air drag.
 - A stretch that works counts as the bigger hit (any double is "went for 2").
 

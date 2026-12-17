@@ -14,7 +14,3 @@ What was tried to decide the recipes. The results and reasoning are in [`DECISIO
 ```
 
 To try an idea, edit `src/bucket_model/recipes.py` (the recipes, `CHANGES` and the `tune` options).
-
-`legacy/` holds the original `buckets_original.py`, its `setup_data_original.py` (which writes to
-`data/processed/percentage_version/legacy/`) and the early exploratory scripts (`experiment_v1.py`, `tune_cutpoints.py`,
-`why_bins.py`). They still run on their own copy of the data but are not maintained.

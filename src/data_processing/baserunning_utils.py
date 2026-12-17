@@ -1,4 +1,4 @@
-"""Shared baserunning opportunity helpers used by both Extra Bases Taken and the Hustle Index."""
+"""Shared baserunning opportunity helpers used by both Extra Base Attempts Above Expected and the Hustle Index."""
 
 import pandas as pd
 

@@ -1,4 +1,4 @@
-# Extra Bases Taken
+# Extra Base Attempts Above Expected
 
 **Name:** Darcy Long  |  **Date:** Fall 2026
 
@@ -21,9 +21,9 @@ thrown out counts as going, because the stat measures aggressiveness, not succes
 
 The repo is named `team-chemistry` because the project began by asking whether team chemistry could be measured, and whether
 it predicts a team beating its expected win-loss record. The plan was a "Hustle Index" built from selfless, discretionary
-plays, such as taking the extra base or playing hard in a blowout. Extra Bases Taken was one of its first indicators.
+plays, such as taking the extra base or playing hard in a blowout. Extra Base Attempts Above Expected was one of its first indicators.
 
-On October 29, after talking with Dr. Dahbura, the project moved to Extra Bases Taken as its own stat, for two reasons:
+On October 29, after talking with Dr. Dahbura, the project moved to Extra Base Attempts Above Expected as its own stat, for two reasons:
 
 - **Team scores looked like style, not effort.** They reflect an organization's baserunning approach and coaching.
 - **The data for other hustle plays was too coarse.** For example, there is no time to first base for every play.

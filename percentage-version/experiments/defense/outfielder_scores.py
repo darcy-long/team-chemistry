@@ -1,4 +1,4 @@
-"""EXPERIMENT: an initial outfielder score, from the fielder's side of the Extra Bases Taken chances. Run from the repo root:
+"""EXPERIMENT: an initial outfielder score, from the fielder's side of the Extra Base Attempts Above Expected chances. Run from the repo root:
     .venv/bin/python percentage-version/experiments/defense/outfielder_scores.py [--speed ignore|adjust] [--min-chances 150]
 
 Separate from the stat: it only READS the finished scores and chances and the raw Statcast fielder IDs, and writes to

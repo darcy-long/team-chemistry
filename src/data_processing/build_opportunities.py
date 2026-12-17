@@ -1,5 +1,5 @@
 """
-Build the conditioned table of Extra Bases Taken chances from joined Retrosheet + Statcast plays.
+Build the conditioned table of Extra Base Attempts Above Expected chances from joined Retrosheet + Statcast plays.
 
 Shared conditioning layer used by both the active bucket model (`src/bucket_model/`, `percentage-version/`)
 and the archived smooth/run-value stat (`src/archive/extra_bases_smooth/`).

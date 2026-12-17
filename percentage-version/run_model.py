@@ -49,7 +49,7 @@ def print_summary(table, y, p, args, out_dir):
     missing = sorted(set(range(first, last + 1)) - set(table["season"]))
     skipped = f" (no {', '.join(map(str, missing))})" if missing else ""
     print(f"""
-EXTRA BASES TAKEN: scores finished
+EXTRA BASE ATTEMPTS ABOVE EXPECTED: scores finished
 
   Seasons           {first}-{last}{skipped}
   Chances           {len(table):,}
@@ -79,7 +79,7 @@ def show_results():
     latest = teams["season"].max()
     year = teams[teams["season"] == latest].sort_values("score_per_chance", ascending=False)
     print(f"""
-EXTRA BASES TAKEN: saved results
+EXTRA BASE ATTEMPTS ABOVE EXPECTED: saved results
 
   Seasons           {teams["season"].min()}-{latest} ({teams["season"].nunique()} seasons)
   Chances           {teams["chances"].sum():,}""")

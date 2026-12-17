@@ -1,4 +1,4 @@
-# Percentage version of Extra Bases Taken
+# Percentage version of Extra Base Attempts Above Expected
 
 The question: what is the chance a typical runner goes for the extra base, given the ball that was hit?
 A play's score is then `went (0 or 1) - that chance`. Every chance is sorted into a **bucket** of similar plays; a bucket's
@@ -52,9 +52,7 @@ and `site/model.js`, which sit beside them. To change what they show, edit a rec
 ## Experiments
 
 Everything used to decide the recipes is in [`experiments/`](experiments/), kept apart from the final model:
-`experiments/experiment.py` (tables, `tune`, `holdout`, `combos`, `reliability`) and `experiments/legacy/` (the original
-bucket definitions and the earlier exploratory scripts, which run on their own copy of the data in
-`data/processed/percentage_version/legacy/`). Experiments never change the pages or the final model.
+`experiments/experiment.py` (tables, `tune`, `holdout`, `combos`, `reliability`). Experiments never change the pages or the final model.
 
 ## Where the code is
 
@@ -85,7 +83,7 @@ The earlier smooth model (`src/archive/extra_bases_smooth/smooth_model.py`) has 
   `DECISIONS.md` are from before the filter. To see the stat with every
   chance in, use `--blowouts include` (see the command table above).
 - **2025 is not an untouched season** (seen earlier in the project). 2026 was scored once as a test; see `experiments/DECISIONS.md`, section 7.
-- **The recipes and the shrinkage amount were chosen on these seasons**, so their scores here are flattering.
+- **The recipes and the shrinkage amount were tuned on 2015-2024**, so scores on those seasons may be slightly optimistic.
 - **A lower error is not proof of a better stat.** Check reliability and whether rankings change.
 - **Location is where the ball was fielded**, so it includes some of the outfielder's play. **Hang time** ignores air drag.
 - A stretch that works is recorded as the bigger hit, so any double counts as "went for 2", close or not.

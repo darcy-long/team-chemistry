@@ -1,6 +1,6 @@
 """
 Download Statcast Sprint Speed for each season into data/raw/sprint_speed/.
-Used as the runner-speed control for Extra Bases Taken (a fast runner should
+Used as the runner-speed control for Extra Base Attempts Above Expected (a fast runner should
 be expected to take more extra bases). Seasons already downloaded are skipped.
 
 Join it to Retrosheet plays with the MLBAM ID from player_crosswalk.py

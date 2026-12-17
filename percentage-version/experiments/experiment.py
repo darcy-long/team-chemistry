@@ -12,7 +12,7 @@ From the repo root (after setup_data.py has been run once):
     .venv/bin/python percentage-version/experiments/experiment.py final             # the final recipes on 2025, once
     .venv/bin/python percentage-version/experiments/experiment.py reliability        # do scores repeat year to year
 
-To try an idea, edit src/bucket_model/recipes.py. The earlier exploratory scripts are in legacy/.
+To try an idea, edit src/bucket_model/recipes.py.
 """
 
 import argparse

@@ -1,8 +1,18 @@
 # The six play types: the baseball logic and the recipe for each
 
-How a bucket is built for each kind of chance. The decision and the baseball reasons are written by hand. The table and
-the **Recipe** lists are written from `STARTS` in `src/bucket_model/recipes.py`: after changing a recipe, run
-`.venv/bin/python percentage-version/run_model.py recipes --write` (a test fails if they differ).
+How a bucket is built for each kind of chance.
+
+**Filled in automatically** from `STARTS` in `src/bucket_model/recipes.py`. Do not edit these by hand, your changes would be
+overwritten:
+- the summary table below (between the `table` markers)
+- each **Recipe** list (between the `recipe` markers)
+
+**Written by hand.** Everything else, so update it yourself when it changes:
+- the decision and the baseball reasons
+- all the numbers in the text (go rates, play counts, test results)
+
+After changing a recipe, run `.venv/bin/python percentage-version/run_model.py recipes --write` (a test fails if the
+automatic parts differ from the code), then check the hand-written text for that play type.
 
 All go rates below are over 2015-2025 without 2020. "Went" includes being thrown out trying. Every play type leaves out
 runner speed, the fielder's arm, score and inning (blowouts, more than 6 runs apart, are left out entirely), so the expected

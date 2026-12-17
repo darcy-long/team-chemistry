@@ -1,5 +1,5 @@
 """
-Build the data for the percentage version of Extra Bases Taken.
+Build the data for the percentage version of Extra Base Attempts Above Expected.
 
 Reuses the src pipeline for everything up to the buckets: the chances (src/data_processing/opportunities.py, the
 same six kinds and the same dropped plays, plus blowouts: more than MAX_MARGIN runs apart), the Statcast join, throw distance. Then buckets.py adds the zones and the

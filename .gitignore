@@ -25,3 +25,6 @@ data/holdout_*/
 # personal images/charts (kept locally only)
 percentage-version/figures/
 percentage-version/images/
+
+# Unfinished writing, kept on this computer until it is ready
+drafts/
